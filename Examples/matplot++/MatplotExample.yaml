@@ -1,6 +1,6 @@
 SourceFiles: ["./MatplotExample.cpp"]
 
-OverrideCompileFlags:
+CompileFlags:
     Windows:
         msvc:
             Append: "/wd4251"

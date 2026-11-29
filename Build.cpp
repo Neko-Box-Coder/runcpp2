@@ -2,7 +2,7 @@
 
 # PassScriptPath: true
 
-OverrideCompileFlags:
+CompileFlags:
     DefaultPlatform:
         msvc:
             Append: "/wd4267 /wd4018 /wd4996 /wd4244"

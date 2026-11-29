@@ -17,7 +17,7 @@ Dependencies:
     Setup: ["mkdir build", "cd build && cmake .. && cmake --build . -j 16"]
 
 # Or use system installed SDL on Unix...
-# OverrideLinkFlags:
+# LinkFlags:
 #     Unix:
 #         "g++":
 #             Remove: ""

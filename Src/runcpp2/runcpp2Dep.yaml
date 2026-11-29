@@ -12,7 +12,7 @@ Defines:
 -   "RUNCPP2_VERSION=\\\"{RUNCPP2_VERSION}\\\""
 -   "RUNCPP2_CONFIG_VERSION={CONFIG_VERSION}"
 
-OverrideCompileFlags:
+CompileFlags:
     DefaultPlatform:
         msvc:
             Remove: "/std:c++17"

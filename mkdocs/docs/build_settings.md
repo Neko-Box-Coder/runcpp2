@@ -110,7 +110,7 @@ Below are all the YAML fields in build info for the main file.
     ```
 
 
-### `OverrideCompileFlags`
+### `CompileFlags`
 - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with child fields
 - Optional: `true`
 - Default: None
@@ -128,7 +128,7 @@ Below are all the YAML fields in build info for the main file.
         - Description: Additional flags to be appended to the default compile flags, separated by space
 ??? example
     ```yaml
-    OverrideCompileFlags:
+    CompileFlags:
         DefaultPlatform:
             "g++":
                 Remove: "-flagA -flagB"
@@ -138,7 +138,7 @@ Below are all the YAML fields in build info for the main file.
     Rename this to CompileFlags
 
 
-### `OverrideLinkFlags`
+### `LinkFlags`
 - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with child fields
 - Optional: `true`
 - Default: None
@@ -156,7 +156,7 @@ Below are all the YAML fields in build info for the main file.
         - Description: Additional flags to be appended to the default link flags, separated by space
 ??? example
     ```yaml
-    OverrideLinkFlags:
+    LinkFlags:
         DefaultPlatform:
             "g++":
                 Remove: "-flagA -flagB"
@@ -702,11 +702,11 @@ ExampleSettings:
 # Variables:
 #     VarName1: "Some string {Param1} substitution"
 
-# OverrideCompileFlags:
+# CompileFlags:
 #     Remove: ""
 #     Append: ""
 
-# OverrideLinkFlags:
+# LinkFlags:
 #     Remove: ""
 #     Append: ""
 

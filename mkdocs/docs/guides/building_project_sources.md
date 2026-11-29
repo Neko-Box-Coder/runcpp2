@@ -35,14 +35,14 @@ RequiredProfiles:
 
 ## Compile And Link Flags
 
-You can modify compile and link flags using `OverrideCompileFlags` and `OverrideLinkFlags`. 
+You can modify compile and link flags using `CompileFlags` and `LinkFlags`. 
 Each setting supports two operations:
 
 - `Remove`: Remove flags from the profile default flags
 - `Append`: Add additional flags in addition to the profile default flags
 
 ```yaml
-OverrideCompileFlags:
+CompileFlags:
     Windows:
         "msvc":
             Remove: "/W3"        # Remove default warning level
@@ -51,7 +51,7 @@ OverrideCompileFlags:
         "g++":
             Append: "-Wall -Wextra -Werror"
 
-OverrideLinkFlags:
+LinkFlags:
     Linux:
         "g++":
             Append: "-Wl,-rpath,\\$ORIGIN"    # Add rpath for shared libraries

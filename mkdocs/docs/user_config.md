@@ -145,7 +145,7 @@ first before merging.
         - Type: `string`
         - Optional: `false`
         - Default: None
-        - Description: Default flags to be substituted as `{Stage.CompileFlags}`/`{Stage.LinkFlags}`. This can be overridden by `OverrideCompileFlags`/`OverrideLinkFlags`
+        - Description: Default flags to be substituted as `{Stage.CompileFlags}`/`{Stage.LinkFlags}`. This can be overridden by `CompileFlags`/`LinkFlags`
     - `Executable`
         - Type: `string`
         - Optional: `false`
