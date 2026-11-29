@@ -1,4 +1,12 @@
 /* runcpp2
+Parameters:
+    LogInfo:
+        Optional: true
+        Default: 0
+        Constraint: ["1", "0"]
+
+Defines: ["LOG_INFO={LogInfo}"]
+
 Dependencies:
 -   Name: System2
     Platforms: [DefaultPlatform]
@@ -67,7 +75,15 @@ bool ListDir(const std::string& dirLoc = ".")
     #define RUNCPP2_EXE "runcpp2"
 #endif
 
-#define COMMON_RUNCPP2_ARGS "-l -c ../DefaultYAMLs/DefaultUserConfig.yaml --log-level info"
+#if !defined(LOG_INFO)
+    #error "LOG_INFO must be defined"
+#endif
+
+#if LOG_INFO
+    #define COMMON_RUNCPP2_ARGS "-l -c ../DefaultYAMLs/DefaultUserConfig.yaml --log-level info"
+#else
+    #define COMMON_RUNCPP2_ARGS "-l -c ../DefaultYAMLs/DefaultUserConfig.yaml"
+#endif
 
 #define RUN_TEST(testName) SH( "cd ./Build && ./" RUNCPP2_EXE " run " COMMON_RUNCPP2_ARGS " " testName);
 #define BUILD_TEST(testName, outputLoc) \
