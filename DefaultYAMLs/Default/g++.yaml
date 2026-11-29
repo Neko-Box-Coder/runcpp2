@@ -72,6 +72,8 @@ Linker:
                         {/}{Stage.Output.Name}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " -l{Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: ["{Stage.Output.Directory}{/}{Stage.Output.Name}"]
             Windows:
                 Flags: "-Wl,-rpath,\\$ORIGIN"
@@ -82,6 +84,8 @@ Linker:
                         {/}{Stage.Output.Name}{Stage.ExecutableFile.Extension}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " -l{Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: 
                 -   "{Stage.Output.Directory}{/}{Stage.Output.Name}{Stage.ExecutableFile.Extension}"
         Static:
@@ -94,6 +98,8 @@ Linker:
                         {/}{Stage.StaticLinkFile.Prefix}{Stage.Output.Name}{Stage.StaticLinkFile.Extension}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " -l{Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: 
                 -   "{Stage.Output.Directory}{/}{Stage.StaticLinkFile.Prefix}{Stage.Output.Name}\
                     {Stage.StaticLinkFile.Extension}"
@@ -108,6 +114,8 @@ Linker:
                         {Stage.SharedLibraryFile.Extension}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " -l{Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: 
                 -   "{Stage.Output.Directory}{/}{Stage.SharedLibraryFile.Prefix}{Stage.Output.Name}\
                     {Stage.SharedLibraryFile.Extension}"

@@ -101,6 +101,8 @@ Linker:
                         {Stage.ExecutableFile.Extension}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " {Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: 
                 -   "{Stage.Output.Directory}{/}{Stage.Output.Name}{Stage.ExecutableFile.Extension}"
         Static:
@@ -116,6 +118,8 @@ Linker:
                         {Stage.Output.Name}{Stage.SharedLinkFile.Extension}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " {Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: 
                 -   "{Stage.Output.Directory}{/}{Stage.StaticLinkFile.Prefix}{Stage.Output.Name}\
                     {Stage.StaticLinkFile.Extension}"
@@ -132,6 +136,8 @@ Linker:
                         {Stage.Output.Name}{Stage.SharedLinkFile.Extension}\""
                 -   Type: Repeats
                     CommandPart: " \"{Stage.Input.Path}\""
+                -   Type: Repeats
+                    CommandPart: " {Stage.Input.Dep.System.Name}"
                 ExpectedOutputFiles: 
                 -   "{Stage.Output.Directory}{/}{Stage.SharedLibraryFile.Prefix}{Stage.Output.Name}\
                     {Stage.SharedLibraryFile.Extension}"

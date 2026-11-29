@@ -6,11 +6,6 @@ OverrideCompileFlags:
             Remove: "-Og"
             Append: "-O0"
 
-OverrideLinkFlags:
-    Unix:
-        DefaultProfile:
-            Append: "-lm"
-
 Dependencies:
 -   Name: freetype
     Platforms: [DefaultPlatform]
@@ -27,3 +22,9 @@ Dependencies:
     -   "mkdir output"
     -   "cd output && cmake .. -DFT_DISABLE_BZIP2=ON -DFT_DISABLE_ZLIB=ON -DFT_DISABLE_PNG=ON -DFT_DISABLE_BROTLI=ON"
     -   "cd output && cmake --build . -j 8"
+-   Name: Posix Math
+    Platforms: ["Unix"]
+    Source:
+        System:
+            Name: "m"
+    LibraryType: System

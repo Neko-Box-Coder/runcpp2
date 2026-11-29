@@ -490,7 +490,7 @@ ExampleSettings:
                 - If no explicit source exists, local source with main file directory is assumed.
         - `Git`
             - Type: `map` with child fields
-            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Local`/`Link`.
+            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Local`/`Link`/`System`.
             - Default: None
             - Description: Dependency or import YAML file exists in a git server, and needs to be cloned to build directory
             - Child Fields: 
@@ -525,7 +525,7 @@ ExampleSettings:
                     - Description: Initialization type for all the submodules recursively 
         - `Local`
             - Type: `map` with child fields
-            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Link`.
+            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Link`/`System`.
             - Default: None
             - Description: Dependency or import YAML file exists in local filesystem directory, and needs to be copied to build directory
             - Child Fields: 
@@ -546,7 +546,7 @@ ExampleSettings:
                     - Description: How to handle copying files to build directory
         - `Link`
             - Type: `map` with child fields
-            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Local`.
+            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Local`/`System`.
             - Default: None
             - Description: Archived dependency or import YAML file exists in http/https link, which will be downloaded via curl, and extracts with the corresponding executable.
             - Child Fields: 
@@ -560,6 +560,17 @@ ExampleSettings:
                     - Optional: `false`
                     - Default: None
                     - Description: **Unique** name of the directory to be perform extraction of the archive
+        -   `System`
+            - Type: `map` with child fields
+            - Optional: `true`. Not compatible with `ImportPath`, `Git`/`Local`/`Link`/`System`
+            - Default: None
+            - Description: System dependency to be linked against. This is needed since some compiler toolchains use different syntax for linking system libraries. `LibraryType` must be set to `System`. The `Name` child field under this corresponds to `{Stage.Input.Dep.System.Name}` for profile to be used during link stage.
+            - Child Fields:
+                - `Name`
+                    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
+                    - Optional: `false`
+                    - Default: None
+                    - Description: The actual link name (without any compiler flag prefix) to be used
     
     #### `Parameters`
     - Type: [ParametersInfo](#parametersinfo){:target="_blank"}

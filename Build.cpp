@@ -144,7 +144,6 @@ DS::Result<void> GenerateDefaultYAMLs(const std::string runcpp2Path, const std::
         "./DefaultYAMLs/DefaultScriptInfo.yaml",
         "./DefaultYAMLs/DefaultUserConfig.yaml",
         "./DefaultYAMLs/Default/DefaultProfiles.yaml",
-        "./DefaultYAMLs/Default/AnnotatedG++.yaml",
         "./DefaultYAMLs/Default/CommonFileTypes.yaml",
         "./DefaultYAMLs/Default/clang++.yaml",
         "./DefaultYAMLs/Default/g++.yaml",
@@ -175,7 +174,6 @@ DS::Result<void> GenerateDefaultYAMLs(const std::string runcpp2Path, const std::
                         " ./DefaultYAMLs/DefaultScriptInfo.yaml DefaultScriptInfo " +
                         " ./DefaultYAMLs/DefaultUserConfig.yaml DefaultUserConfig " +
                         " ./DefaultYAMLs/Default/DefaultProfiles.yaml DefaultProfiles " +
-                        " ./DefaultYAMLs/Default/AnnotatedG++.yaml AnnotatedG_PlusPlus " +
                         " ./DefaultYAMLs/Default/CommonFileTypes.yaml CommonFileTypes " +
                         " ./DefaultYAMLs/Default/gcc.yaml Gcc " +
                         " ./DefaultYAMLs/Default/clang.yaml Clang " +

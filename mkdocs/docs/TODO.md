@@ -19,6 +19,7 @@
 - CompileProperties for dependencies
 - Ditch cmake
 - External Source (curl download) for dependency
+- Add system source type for dependencies
 
 ### v0.3.1
 - Check last run is shared lib or executable. Reset cache when necessary if different type
@@ -110,7 +111,6 @@ print_target_properties(matplot)
 - Add tests and examples (On Windows as well)
 - Make SearchLibraryNames and SearchDirectories optional (?)
 - Add cache limit
-- Add system source type for dependencies
 - Output compile_command.json
 - Allow Languages to override FileExtensions in compiler profile (?)
 - Custom Platform
