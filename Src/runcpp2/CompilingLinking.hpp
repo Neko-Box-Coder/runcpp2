@@ -765,7 +765,7 @@ namespace
                 {
                     case Data::DependencyLibraryType::STATIC:
                     {
-                        if(!currentLinkTarget.IsSource)
+                        if(currentLinkTarget.IsSource)
                         {
                             ssLOG_ERROR("Static as source?");
                             return false;
@@ -779,7 +779,7 @@ namespace
                     }
                     case Data::DependencyLibraryType::SHARED:
                     {
-                        if(!currentLinkTarget.IsSource)
+                        if(currentLinkTarget.IsSource)
                         {
                             ssLOG_ERROR("Shared as source?");
                             return false;
