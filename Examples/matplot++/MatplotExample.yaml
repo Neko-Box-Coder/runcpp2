@@ -1,10 +1,5 @@
 SourceFiles: ["./MatplotExample.cpp"]
 
-CompileFlags:
-    Windows:
-        msvc:
-            Append: "/wd4251"
-Defines: ["MATPLOT_BUILD_HIGH_RESOLUTION_WORLD_MAP"]
 Dependencies:
 -   Name: matplotplusplus
     Platforms: [DefaultPlatform]
@@ -14,6 +9,14 @@ Dependencies:
             Branch: "v1.2.2"
     LibraryType: Shared
     IncludePaths: ["./source", "./build/source/matplot"]
+    CompileProperties:
+        Windows:
+            msvc:
+                Defines: ["MATPLOT_BUILD_HIGH_RESOLUTION_WORLD_MAP"]
+                AdditionalCompileOptions: ["/wd4251"]
+        DefaultPlatform:
+            DefaultProfile:
+                Defines: ["MATPLOT_BUILD_HIGH_RESOLUTION_WORLD_MAP"]
     LinkProperties:
         SearchLibraryNames: ["matplot"]
         ExcludeLibraryNames: ["libmatplot.so.1.2.0"]
