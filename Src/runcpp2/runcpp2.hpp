@@ -368,6 +368,7 @@ namespace runcpp2
             return DS_ERROR_MSG("No compiler profiles found");
         
         //TODO: Run dependencies cleanup?
+        //[Edit]: But it is in HandleReset(), maybe need to move it here?
         
         int profileIndex =  GetPreferredProfileIndex(   absoluteScriptPath, 
                                                         scriptInfo, 

@@ -1,56 +1,4 @@
-# Build Info Intermediates
-
-## Parameters & Variables
-
-Build info can be changed dynamically using parameters and variables. 
-
-Parameters and Variables are parsed first before parsing the rest of the fields, and they act like 
-macros in C where it just performs text replacements (in the YAML nodes level) to the user supplied 
-or default values.
-
-The user input values or default values are first applied to parameters, with or without constraints 
-optionally. Then a variable can "aggregate" one or more parameters values into a single variable 
-which can be used for text replacement.
-
-To escape the '{' or '}' characters, simply repeat the same character again.
-
-```yaml
-Parameters:
-    Param1:
-        Optional: true
-        Default: ""
-        Array: false
-        Constraint: None
-    Param2:
-        Optional: true
-        Default: "UserDefine1,UserDefine2"
-        Array: true
-        Constraint: None
-
-Variables:
-    VarName1: "Some string {Param1} substitution"
-
-Defines: ["ExampleDefine=\"{VarName1}\"", "{Param2}"]
-```
-
-The value of the parameter can be changed dynamically with the following syntax for different main 
-actions.
-
-`--parameters <name1=val1;name2=val2;...>`
-
-For example
-
-```shell
-runcpp2 run --parameters 'Param1=parameter;Param2=UserDefineA,UserDefineB' ./main.cpp
-```
-
-where the value of `ExampleDefine` would be `"Some string parameter substitution"`, also 
-`UserDefineA` and `UserDefineB` would be defined too in this instance.
-
-See [ParametersInfo](../build_settings.md#parametersinfo){:target="_blank"} and 
-[VariablesInfo](../build_settings.md#variablesinfo) for details on all possible child fields.
-
----
+# Intermediates
 
 ## Adding Dependencies
 
@@ -83,15 +31,23 @@ Dependencies:
 There are more fields available for dependency. For more details, see 
 [Dependency](../build_settings.md#dependency).
 
-For `Source`, it can either be a `Git` source or a `Local` source, which has different child fields 
-correspondingly. 
+For `Source`, here are the valid values:
 
-It is recommended to use `Git` source for _script like_ files or _small portable_ projects, and 
-`Local` source for anything else where the `Path` just points to the root of the dependency. 
+- `Git`: Download the source from a git repository
+- `Local`: Copy the the source from the local file system
+- `Link`: Download a `.zip` or `.tar.*` from an URL. (`unzip` or `tar`, and `curl` are needed)
+- `System`: Specifies a system library name to link  which is passed to the linker
 
-The reason being `Git` source is designed to work with public git repositories, but not as a 
-dependency management alternative. The goal of this is to provide a way of rapid prototyping or 
-script like eco-system, not dependency/package management; Use `Local` source for that instead.
+???+ note
+    It is recommended to use `Git` source for _script like_ files or _small portable_ projects, and 
+    `Local` source for anything else where the `Path` just points to the root of the dependency 
+    (from a git submodule or similar). 
+
+??? info
+    The reason being `Git` source is designed to work with public git repositories, but not as a 
+    dependency management alternative. The goal of this is to provide a way of rapid prototyping or 
+    script like eco-system, not dependency/package management; Use `Local` source for that instead.
+
 
 ### Linking
 
@@ -132,7 +88,8 @@ library files (i.e. DLL) if they exist.
 ### Additional Compile/Link Options
 
 You can specify additional compile/link options when a dependency is used with 
-`LinkProperties.AdditionalLinkOptions` and `CompileProperties` like so
+`LinkProperties.AdditionalLinkOptions` and `CompileProperties`. These will be used when 
+compiling/linking your project.
 ```yaml
 Dependencies:
 -   Name: "MyDependency"
@@ -226,7 +183,7 @@ When using `ImportPath`:
 
 - For Git sources: `ImportPath` is relative to the git repository root
 - For Local sources: `ImportPath` is relative to the `Path` specified under `Local`
-- If neither Git nor Local source is specified, `ImportPath` is relative to the main file directory
+- For behaviors on other sources, see doc in [Dependency.Source](../build_settings.md#source).
 
 !!! note
     When using `ImportPath`, other fields (except for `Git`, `Local`, `Parameters` and `Variables`) 
@@ -245,7 +202,7 @@ When using `ImportPath`:
         LibraryType: Header
     # ... other fields ...
     ```
-    Then the standalone dependency YAML file will look like this:
+    Then extracting it out to a standalone dependency YAML file will look like:
     ```yaml title="MyLibrary.yaml"
     Name: MyLibrary
     Platforms: [Windows, Linux, MacOS]

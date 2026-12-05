@@ -1,153 +1,243 @@
 # Basics
 
-## Main File
+This page describes how to specify the most common options for the build info.
 
-A main file is the file that runcpp2 uses. It can either be a standalone build info yaml file or a 
-source file (which contains build info yaml as inline comment, optionally).
+## Build Type
 
-To embedding build info as an inline comment, simply put `runcpp2` in the first line, whether it is 
-a block comment or line comment (with or without space).
+The `BuildType` setting specifies what type of output to build. Here are the supported types:
 
-???+ example
-    ```cpp
-    /*runcpp2
-    RequiredProfiles:
-        Windows: ["msvc"]
-        Unix: ["g++"]
-    */
-    int main() { return 0; }
-    ```
+- **Executable** (default)
+- **Static**
+- **Shared**
 
-A single main file can only produce a single binary output, with the same name as the main file.
-
-Suppose you have a c++ file called `main.cpp`, you can run it immediately by doing 
-
-```shell
-runcpp2 run ./main.cpp <Arguments>
+```yaml
+BuildType: Static
 ```
 
 !!! note
-    On Unix, if you have added runcpp2 to your PATH and add this line 
-    `//bin/true;runcpp2 run "$0" "$@"; exit $?;` 
-    to the top of your script, you can run the script directly by `./main.cpp <arguments>`
-    
-    ??? example
-        ```cpp title="main.cpp"
-        //bin/true;runcpp2 run "$0" "$@"; exit $?;
-        #include <iostream>
-        int main(int, char**) { std::cout << "Hello World" << std::endl; }
-        ```
+    If not specified, the default build type is Executable.
 
-For full reference on all the available build info options, see 
-[Build Info Reference](../build_settings.md){:target="_blank"}
+---
 
-A build info template can also be generated with the following command
-```shell
-runcpp2 template ./main.cpp   # Embeds the build settings template as comment
-runcpp2 template ./main.yaml  # Creates the build settings template as dedicated yaml file
+## Required Profiles
+
+A profile represents a compiler/linker toolchain. You can set what profiles are allowed to 
+compile/link this project. For example
+
+```yaml
+RequiredProfiles: 
+    Windows: ["g++", "msvc"]
+    Linux: ["g++"]
+    MacOS: ["g++"]
 ```
 
 ---
 
-## Error Feedback
+## Compile And Link Flags
 
-If you want a live error feedback, you can use "watch" mode.
+You can modify compile and link flags using `CompileFlags` and `LinkFlags`. 
+Each setting supports two operations:
 
-```shell title="shell"
-runcpp2 watch ./main.cpp
-```
-
----
-
-## Platforms And Profiles
-
-A platform represents a single host operating systems (not the target platform).
-
-A profile represents a single configuration of compiler/linker toolchain.
-
-### List Of Platforms
-
-runcpp2 supports the following platforms:
-
-- Windows
-- Linux
-- MacOS
-- Unix (Linux and MacOS)
-
-??? TODO
-    Custom platforms
-
-### Default Profiles
-
-Below are the built-in profiles:
-
-- **g++**: GNU c++ compiler (with alias "mingw")
-- **vs2022_v17+**: Visual Studio 2022 compiler (with aliases "msvc1930+", "msvc")
-- **clang++**
-- **clang**
-
-Custom profiles can be added by editing the user config file. For full reference, see 
-[User Config Reference](../user_config.md){:target="_blank"}
-
-You can find all the profiles in the directory returned by `runcpp2 show-config-path`
-
-### Specifying Build Info Values
-
-You can specify a value that applies to all platforms and profiles like so
+- `Append`: Add additional flags in addition to the profile default flags
+- `Remove`: Remove flags from the profile default flags
 
 ```yaml
-Defines: ["MyDefine=1"]
-```
-
-However, you can also specify a value per platform/profile with the following syntax
-
-```yaml
-<Setting Name>:
-    <Platform A>:
-        <Profile A>:
-            ...
-    <Platform B>:
-        <Profile B>:
-            ...
-```
-
-For example
-
-```yaml
-Defines:
+CompileFlags:
     Windows:
-        "g++": ["OS=Windows", "Compiler=g++"]
-        "msvc": ["OS=Windows", "Compiler=msvc"]
-    Linux:
-        "g++": ["OS=Linux", "Compiler=g++"]
-```
-
-You can also specify values that apply to all platforms or profiles with the following keywords
-
-- **DefaultPlatform**: Settings that apply to any platform that doesn't have explicit settings
-- **DefaultProfile**: Settings that apply to any profile that doesn't have explicit settings
-
-For example
-
-```yaml
-Defines:
+        "msvc":
+            Remove: "/W3"        # Remove default warning level
+            Append: "/W4 /WX"    # Use W4 and treat warnings as errors
     DefaultPlatform:
-        "g++": ["Compiler=g++"]
-        "msvc": ["Compiler=msvc"]
-        DefaultProfile: ["Compiler=other"]
+        "g++":
+            Append: "-Wall -Wextra -Werror"
+
+LinkFlags:
+    Linux:
+        "g++":
+            Append: "-Wl,-rpath,\\$ORIGIN"    # Add rpath for shared libraries
 ```
 
-in this case `Compiler` is defined to the name of the profile regardless of which platform you are on, 
-unless you are using a profile that is not `g++` or `msvc` in which case it will be defined as `other` 
-instead.
+!!! warning
+    Flag modifications are passed directly to the shell. Be cautious when using variables or 
+    user-provided input in your build commands.
 
-!!! important
-    DefaultPlatform and DefaultProfile settings are not additive. For example:
-    ```yaml
-    Defines:
-        DefaultPlatform:
-            DefaultProfile: ["A=1"]
-            "g++": ["B=1"]
+!!! note
+    The default flags for each profile can be found in your user config file. 
+    Run `runcpp2 show-config-path` to locate it.
+
+---
+
+## Source Files And Include Paths
+
+You can specify source files and include paths using `SourceFiles` and `IncludePaths`. If you main 
+file is a source file (i.e. .cpp or .c), then it is included as a source file implicitly.
+
+All paths are relative to main file's location, for example
+
+???+ example
+    ```text title="Project Structure"
+    project/
+    ├── main.cpp
+    ├── main.yaml
+    ├── src/
+    │   └── utils.cpp
+    │   └── helper.cpp
+    └── include/
+        └── utils.hpp
+        └── helper.hpp
     ```
-    When using g++, only `A` is defined (Not both `A` and `B`).
-    When using any other profile, only `B` is defined.
+
+    ```yaml title="main.yaml"
+    SourceFiles: ["./src/utils.cpp", "./src/helper.cpp"]
+    IncludePaths: ["./include"]
+    ```
+
+!!! note
+    You can specify different source files for different platforms/profiles:
+    ```yaml
+    SourceFiles:
+        Windows:
+            "msvc": ["./src/windows_impl.cpp"]
+        Unix:
+            "g++": ["./src/unix_impl.cpp"]
+    IncludePaths:
+        Windows:
+            "msvc": ["./include/win/msvc"]
+        Unix:
+            "g++": ["./include/unix/gcc"]
+    ```
+
+---
+
+## Defines
+
+You can add preprocessor definitions using the `Defines` field. Defines can be specified with or 
+without values, for different platforms/profiles:
+
+???+ example
+    ```yaml
+    # For DefaultPlatform & DefaultProfile
+    Defines:
+    -   "DEBUG"                    # Define without value (#define DEBUG)
+    -   "VERSION_MAJOR=1"          # Define with value (#define VERSION_MAJOR 1)
+    -   "APP_NAME=\"MyApp\""       # Define with string value (#define APP_NAME "MyApp")
+    ```
+
+---
+
+## Adding Command Hooks
+
+runcpp2 provides four types of command hooks that run at different stages of the build, all of which 
+can be configured per platform/profile:
+
+Description: Setup commands are run once before the project is first built. These commands are run at the main file's location when no build directory exists.
+Description: PreBuild commands are run before each build. These commands are run in the build directory before compilation starts.
+Description: PostBuild commands are run after each successful build. These commands are run in the output directory where binaries are located.
+Description: The cleanup commands used for cleaning up for each platform and profile. This runs when `runcpp2 reset ...` is used. These commands are run at the main file's location when no build directory exists.
+
+1. **Setup**: Run once before the script is first built
+2. **PreBuild**: Run before each build
+3. **PostBuild**: Run after each successful build
+4. **Cleanup**: Run when `runcpp2 reset ...` is used
+
+!!! warning
+    All commands are passed directly to the shell. Be cautious when using variables or user-provided 
+    input in your commands.
+
+???+ example
+    ```yaml
+    Setup: ["echo Running Setup commands..."]
+    PreBuild: ["echo Running PreBuild commands..."]
+    PostBuild: ["echo Running PostBuild commands..."]
+    Cleanup: ["echo Running Cleanup commands..."]
+    ```
+
+---
+
+## Importing Fields
+
+Common values that are shared between multiple build info files can be reused by being imported to 
+the current build info.
+
+This can be done by specifying a path to the target yaml as a string or as an array of strings.
+
+???+ example
+    ```yaml title="OtherDefines.yaml"
+    Defines: ["MyDefine1", "MyDefine2", ...]
+    ```
+
+    ```yaml
+    ...
+    Import: "./OtherDefines.yaml"
+    ...
+    ```
+
+---
+
+## Parameters & Variables
+
+Build info can be changed dynamically using parameters and variables. 
+
+Parameters and Variables are parsed first before parsing the rest of the fields, and they act like 
+macros in C where it just performs text replacements (in the YAML nodes level) to the user supplied 
+or default values.
+
+The user input values or default values are first applied to parameters, with or without constraints 
+optionally. Then a variable can "aggregate" one or more parameters values into a single variable 
+which can be used for text replacement.
+
+To escape the '{' or '}' characters, simply repeat the same character again.
+
+???+ example
+    ```yaml
+    Parameters:
+        Param1:
+            Constraint: None
+        Param2:
+            Default: "UserDefine1,UserDefine2"
+            Array: true
+            Constraint: None
+
+    Variables:
+        VarName1: "Some string {Param1} substitution"
+
+    Defines: ["ExampleDefine=\"{VarName1}\"", "{Param2}"]
+    ```
+
+The value of the parameter can be changed dynamically with the following syntax for different main 
+actions.
+
+`--parameters <name1=val1;name2=val2;...>`
+
+???+ example
+    ```shell
+    runcpp2 run --parameters 'Param1=parameter;Param2=UserDefineA,UserDefineB' ./main.cpp
+    ```
+
+where the value of `ExampleDefine` would be `"Some string parameter substitution"`, also 
+`UserDefineA` and `UserDefineB` would be defined too in this instance.
+
+A constraint can be added to confine the possible input values. For example, if a parameter is only 
+valid for a certain inputs, it can be specified like so.
+
+???+ example
+    ```yaml
+    Parameters:
+        LogLevel:
+            Constraint: ["Debug", "Info", "Warning"]
+    Defines: ["LOG_LEVEL=\"{LogLevel}\""]
+    ```
+
+You can also transform the constrainted input to another value by separating them with `:`, with 
+format of `<input value>:<transformed value>`
+
+???+ example
+    ```yaml
+    Parameters:
+        LogLevelInt:
+            Constraint: ["Debug:5", "Info:4", "Warning:3"]
+    Defines: ["LOG_LEVEL={LogLevelInt}]
+    ```
+
+See [ParametersInfo](../build_settings.md#parametersinfo){:target="_blank"} and 
+[VariablesInfo](../build_settings.md#variablesinfo) for details on all possible child fields.

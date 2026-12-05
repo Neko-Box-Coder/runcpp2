@@ -28,7 +28,7 @@ Below are all the YAML fields in build info for the main file.
 - Type: `bool`
 - Optional: `true`
 - Default: `false`
-- Description: Whether to pass the main file path as the second parameter when running in additional to the binary path.
+- Description: Whether to pass the main file path as the second parameter when running
 ??? example
     ```yaml
     PassScriptPath: false
@@ -62,7 +62,7 @@ Below are all the YAML fields in build info for the main file.
 - Type: [Platform Profile List](#platform-profile-list){:target="_blank"}
 - Optional: `true`
 - Default: None
-- Description: Allowed profiles for the project for each platform. Any profiles will be used if none is specified for the platform.
+- Description: Allowed profiles for the project for each platform. Any profiles will be used if a given platform is not specified.
 ??? example
     ```yaml
     RequiredProfiles: 
@@ -211,7 +211,7 @@ Below are all the YAML fields in build info for the main file.
 - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
 - Optional: `true`
 - Default: None
-- Description: Setup commands are run once before the project is first built. These commands are run at the main file's location when no build directory exists.
+- Description: Setup commands are run once before the project is first built. These commands are run at the main file's location.
 ??? example
     ```yaml
     Setup:
@@ -250,7 +250,7 @@ Below are all the YAML fields in build info for the main file.
 - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
 - Optional: `true`
 - Default: None
-- Description: The cleanup commands used for cleaning up for each platform and profile. This runs when `runcpp2 reset ...` is used.
+- Description: The cleanup commands used for cleaning up for each platform and profile. These commands are run at the main file's location.
 ??? example
     ```yaml
     Cleanup:
@@ -458,221 +458,221 @@ ExampleSettings:
 
 
 ### `Dependency`
+#### `Name`
 - Type: `map`
-    #### `Name`
-    - Type: `string`
-    - Optional: `false`, `true` only if `Source.ImportPath` is specified
-    - Default: None
-    - Description: Dependency name
+- Type: `string`
+- Optional: `false`, `true` only if `Source.ImportPath` is specified
+- Default: None
+- Description: Dependency name
 
-    #### `Platforms`
-    - Type: `string[]`
-    - Optional: `false`
-    - Default: None
-    - Description: Supported host platforms that can build the dependency
+#### `Platforms`
+- Type: `string[]`
+- Optional: `false`
+- Default: None
+- Description: Supported host platforms that can build the dependency
 
-    #### `Source`
-    - Type: `map` with child fields
-    - Optional: `false`
-    - Default: None
-    - Description: Where to look for (and copy) the dependency
-    - Child Fields: 
-        - `ImportPath`
-            - Type: `string`
-            - Optional: `true`
-            - Default: None
-            - Description: Import dependency configuration from a YAML file if this field exists. 
-            All other fields in `Dependency` (Name, Platforms, etc...) are not needed if this 
-            field exists. 
-                - For Git source: Path is relative to the git repository root. 
-                - For Local source: Path is relative to the path specified under `Local`. 
-                - For Link source: Path is relative to the path where the extraction happens
-                - If no explicit source exists, local source with main file directory is assumed.
-        - `Git`
-            - Type: `map` with child fields
-            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Local`/`Link`/`System`.
-            - Default: None
-            - Description: Dependency or import YAML file exists in a git server, and needs to be cloned to build directory
-            - Child Fields: 
-                - `URL`
-                    - Type: `string`
-                    - Optional: `false`
-                    - Default: None
-                    - Description: Git repository URL
-                
-                !!! info inline end "This requires `v0.3.0` version"
-                - `Branch`
-                    - Type: `string`
-                    - Optional: `true`
-                    - Default: Default branch on specified git repo
-                    - Description: Branch name or tag name
-                
-                !!! info inline end "This requires `v0.3.0` version"
-                - `FullHistory`
-                    - Type: `bool`
-                    - Optional: `true`
-                    - Default: `false`
-                    - Description: Checkout full git history or just the target commit.
-                
-                !!! info inline end "This requires `v0.3.0` version"
-                - `SubmoduleInitType`
-                    - Type: `enum string`, can be one of the following:
-                        - `None`: Don't initialize submodules
-                        - `Shallow`: Only checkout the target commit of all the submodules
-                        - `Full`: Checkout the full git history of all the submodules
-                    - Optional: `true`
-                    - Default: `Shallow`
-                    - Description: Initialization type for all the submodules recursively 
-        - `Local`
-            - Type: `map` with child fields
-            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Link`/`System`.
-            - Default: None
-            - Description: Dependency or import YAML file exists in local filesystem directory, and needs to be copied to build directory
-            - Child Fields: 
-                - `Path`
-                    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
-                    - Optional: `false`
-                    - Default: None
-                    - Description: Path to the library directory
-                
-                - `CopyMode`
-                    - Type: `enum string`, can be one of the following:
-                        - `Auto`: Try symlink first, then hardlink, then copy as fallback
-                        - `Symlink`: Create symbolic links only, fail if not possible
-                        - `Hardlink`: Create hard links only, fail if not possible
-                        - `Copy`: Copy files to build directory
-                    - Optional: `true`
-                    - Default: `Auto`
-                    - Description: How to handle copying files to build directory
-        - `Link`
-            - Type: `map` with child fields
-            - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Local`/`System`.
-            - Default: None
-            - Description: Archived dependency or import YAML file exists in http/https link, which will be downloaded via curl, and extracts with the corresponding executable.
-            - Child Fields: 
-                - `URL`
-                    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
-                    - Optional: `false`
-                    - Default: None
-                    - Description: URL link to download the archive
-                - `Name`
-                    - Type: `string`
-                    - Optional: `false`
-                    - Default: None
-                    - Description: **Unique** name of the directory to be perform extraction of the archive
-        -   `System`
-            - Type: `map` with child fields
-            - Optional: `true`. Not compatible with `ImportPath`, `Git`/`Local`/`Link`/`System`
-            - Default: None
-            - Description: System dependency to be linked against. This is needed since some compiler toolchains use different syntax for linking system libraries. `LibraryType` must be set to `System`. The `Name` child field under this corresponds to `{Stage.Input.Dep.System.Name}` for profile to be used during link stage.
-            - Child Fields:
-                - `Name`
-                    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
-                    - Optional: `false`
-                    - Default: None
-                    - Description: The actual link name (without any compiler flag prefix) to be used
-    
-    #### `Parameters`
-    - Type: [ParametersInfo](#parametersinfo){:target="_blank"}
-    - Optional: `true`
-    - Default: None
-    - Description: See [ParametersInfo](#parametersinfo){:target="_blank"}
+#### `Source`
+- Type: `map` with child fields
+- Optional: `false`
+- Default: None
+- Description: Where to look for (and copy) the dependency
+- Child Fields: 
+    - `ImportPath`
+        - Type: `string`
+        - Optional: `true`
+        - Default: None
+        - Description: Import dependency configuration from a YAML file if this field exists. 
+        All other fields in `Dependency` (Name, Platforms, etc...) are not needed if this 
+        field exists. 
+            - For Git source: Path is relative to the git repository root. 
+            - For Local source: Path is relative to the path specified under `Local`. 
+            - For Link source: Path is relative to the path where the extraction happens
+            - If no explicit source exists, local source with main file directory is assumed.
+    - `Git`
+        - Type: `map` with child fields
+        - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Local`/`Link`/`System`.
+        - Default: None
+        - Description: Dependency or import YAML file exists in a git server, and needs to be cloned to build directory
+        - Child Fields: 
+            - `URL`
+                - Type: `string`
+                - Optional: `false`
+                - Default: None
+                - Description: Git repository URL
+            
+            !!! info inline end "This requires `v0.3.0` version"
+            - `Branch`
+                - Type: `string`
+                - Optional: `true`
+                - Default: Default branch on specified git repo
+                - Description: Branch name or tag name
+            
+            !!! info inline end "This requires `v0.3.0` version"
+            - `FullHistory`
+                - Type: `bool`
+                - Optional: `true`
+                - Default: `false`
+                - Description: Checkout full git history or just the target commit.
+            
+            !!! info inline end "This requires `v0.3.0` version"
+            - `SubmoduleInitType`
+                - Type: `enum string`, can be one of the following:
+                    - `None`: Don't initialize submodules
+                    - `Shallow`: Only checkout the target commit of all the submodules
+                    - `Full`: Checkout the full git history of all the submodules
+                - Optional: `true`
+                - Default: `Shallow`
+                - Description: Initialization type for all the submodules recursively 
+    - `Local`
+        - Type: `map` with child fields
+        - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Link`/`System`.
+        - Default: None
+        - Description: Dependency or import YAML file exists in local filesystem directory, and needs to be copied to build directory
+        - Child Fields: 
+            - `Path`
+                - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
+                - Optional: `false`
+                - Default: None
+                - Description: Path to the library directory
+            
+            - `CopyMode`
+                - Type: `enum string`, can be one of the following:
+                    - `Auto`: Try symlink first, then hardlink, then copy as fallback
+                    - `Symlink`: Create symbolic links only, fail if not possible
+                    - `Hardlink`: Create hard links only, fail if not possible
+                    - `Copy`: Copy files to build directory
+                - Optional: `true`
+                - Default: `Auto`
+                - Description: How to handle copying files to build directory
+    - `Link`
+        - Type: `map` with child fields
+        - Optional: `true` if `ImportPath` is specified. Cannot coexists with `Git`/`Local`/`System`.
+        - Default: None
+        - Description: Archived dependency or import YAML file exists in http/https link, which will be downloaded via curl, and extracts with the corresponding executable.
+        - Child Fields: 
+            - `URL`
+                - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
+                - Optional: `false`
+                - Default: None
+                - Description: URL link to download the archive
+            - `Name`
+                - Type: `string`
+                - Optional: `false`
+                - Default: None
+                - Description: **Unique** name of the directory to be perform extraction of the archive
+    -   `System`
+        - Type: `map` with child fields
+        - Optional: `true`. Not compatible with `ImportPath`, `Git`/`Local`/`Link`/`System`
+        - Default: None
+        - Description: System dependency to be linked against. This is needed since some compiler toolchains use different syntax for linking system libraries. `LibraryType` must be set to `System`. The `Name` child field under this corresponds to `{Stage.Input.Dep.System.Name}` for profile to be used during link stage.
+        - Child Fields:
+            - `Name`
+                - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string`
+                - Optional: `false`
+                - Default: None
+                - Description: The actual link name (without any compiler flag prefix) to be used
 
-    #### `Variables`
-    - Type: [VariablesInfo](#variablesinfo){:target="_blank"}
-    - Optional: `true`
-    - Default: None
-    - Description: See [VariablesInfo](#variablesinfo){:target="_blank"}
+#### `Parameters`
+- Type: [ParametersInfo](#parametersinfo){:target="_blank"}
+- Optional: `true`
+- Default: None
+- Description: See [ParametersInfo](#parametersinfo){:target="_blank"}
 
-    #### `LibraryType`
-    - Type: `enum string`, can be one of the following:
-        - `Static`
-        - `Object`
-        - `Shared`
-        - `Header`
-    - Optional: `true`, only if `Source.ImportPath` is specified
-    - Default: None
-    - Description: Library Type
+#### `Variables`
+- Type: [VariablesInfo](#variablesinfo){:target="_blank"}
+- Optional: `true`
+- Default: None
+- Description: See [VariablesInfo](#variablesinfo){:target="_blank"}
 
-    #### `IncludePaths`
-    - Type: `string[]`
-    - Optional: `true`
-    - Default: None
-    - Description: Paths to be added to the include paths, relative to the dependency folder
+#### `LibraryType`
+- Type: `enum string`, can be one of the following:
+    - `Static`
+    - `Object`
+    - `Shared`
+    - `Header`
+- Optional: `true`, only if `Source.ImportPath` is specified
+- Default: None
+- Description: Library Type
 
-    #### `LinkProperties`
-    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `map`
-    - Optional: `true` if `LibraryType` is `Header` or `Source.ImportPath` is specified
-    - Default: None
-    - Description: Link properties of the dependency. Shared libraries will be copied automatically by searching for the corresponding runtime files with the same name.
-    - Child Fields:
-        - `SearchLibraryNames`
-            - Type: `string[]`
-            - Optional: `true`
-            - Default: None
-            - Description: The library names to be searched for when linking against the project. Binaries with linkable extension that contains one of the names will be linked.
-        - `ExcludeLibraryNames`
-            - Type: `string[]`
-            - Optional: `true`
-            - Default: None
-            - Description: The library names to be excluded from being searched. Works the same as SearchLibraryNames but will NOT be linked instead
-        - `SearchDirectories`
-            - Type: `string[]`
-            - Optional: `true`
-            - Default: None
-            - Description: The path (relative to the dependency folder) to be searched for the dependency binaries
-        - `AdditionalLinkOptions`
-            - Type: `string[]`
-            - Optional: `true`
-            - Default: None
-            - Description: Additional link flags for this dependency
-    
-    #### `CompileProperties`
-    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `map`
-    - Optional: `true`
-    - Default: None
-    - Description: Compile properties of the dependency
-    - Child Fields:
-        - `Defines`
-            - Type: `string[]`
-            - Optional: `true`
-            - Default: None
-            - Description: Additional defines for this dependency when compiling source
-        - `AdditionalCompileOptions`
-            - Type: `string[]`
-            - Optional: `true`
-            - Default: None
-            - Description: Additional compile flags for this dependency when compiling source
-    
-    #### `Setup`
-    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
-    - Optional: `true`
-    - Default: None
-    - Description: Setup commands are run once when the dependency is populated
-    ??? example
-        ```yaml
-        Setup:
-            Linux:
-                "g++": ["mkdir build"]
-        ```
+#### `IncludePaths`
+- Type: `string[]`
+- Optional: `true`
+- Default: None
+- Description: Paths to be added to the include paths, relative to the dependency folder
 
-    #### `Build`
-    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
-    - Optional: `true`
-    - Default: None
-    - Description: Build commands are run every time before the project is being built
+#### `LinkProperties`
+- Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `map`
+- Optional: `true` if `LibraryType` is `Header` or `Source.ImportPath` is specified
+- Default: None
+- Description: Link properties of the dependency. Shared libraries will be copied automatically by searching for the corresponding runtime files with the same name.
+- Child Fields:
+    - `SearchLibraryNames`
+        - Type: `string[]`
+        - Optional: `true`
+        - Default: None
+        - Description: The library names to be searched for when linking against the project. Binaries with linkable extension that contains one of the names will be linked.
+    - `ExcludeLibraryNames`
+        - Type: `string[]`
+        - Optional: `true`
+        - Default: None
+        - Description: The library names to be excluded from being searched. Works the same as SearchLibraryNames but will NOT be linked instead
+    - `SearchDirectories`
+        - Type: `string[]`
+        - Optional: `true`
+        - Default: None
+        - Description: The path (relative to the dependency folder) to be searched for the dependency binaries
+    - `AdditionalLinkOptions`
+        - Type: `string[]`
+        - Optional: `true`
+        - Default: None
+        - Description: Additional link flags for this dependency
 
-    #### `Cleanup`
-    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
-    - Optional: `true`
-    - Default: None
-    - Description: Cleanup commands are run when reset is performed. Normally nothing needs to be done since the dependency folder will be removed automatically.
+#### `CompileProperties`
+- Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `map`
+- Optional: `true`
+- Default: None
+- Description: Compile properties of the dependency
+- Child Fields:
+    - `Defines`
+        - Type: `string[]`
+        - Optional: `true`
+        - Default: None
+        - Description: Additional defines for this dependency when compiling source
+    - `AdditionalCompileOptions`
+        - Type: `string[]`
+        - Optional: `true`
+        - Default: None
+        - Description: Additional compile flags for this dependency when compiling source
 
-    #### `FilesToCopy`
-    - Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
-    - Optional: `true`
-    - Default: None
-    - Description: Files to be copied to next to output binary for each platform and profile
+#### `Setup`
+- Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
+- Optional: `true`
+- Default: None
+- Description: Setup commands are run once when the dependency is populated
+??? example
+    ```yaml
+    Setup:
+        Linux:
+            "g++": ["mkdir build"]
+    ```
+
+#### `Build`
+- Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
+- Optional: `true`
+- Default: None
+- Description: Build commands are run every time before the project is being built
+
+#### `Cleanup`
+- Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
+- Optional: `true`
+- Default: None
+- Description: Cleanup commands are run when reset is performed. Normally nothing needs to be done since the dependency folder will be removed automatically.
+
+#### `FilesToCopy`
+- Type: [Platform Profile Map](#platform-profile-map){:target="_blank"} with `string[]`
+- Optional: `true`
+- Default: None
+- Description: Files to be copied to next to output binary for each platform and profile
 
 ## Template
 ```yaml
