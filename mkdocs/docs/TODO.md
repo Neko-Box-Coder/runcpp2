@@ -42,7 +42,8 @@
 
 ## Planned
 
-### v0.4.0
+### 0.5.0
+- Detect changes from import (`ResolveImport.hpp:9`)
 - Add support to object output type
 - Move to variant-lite instead of mpark-variant
 - Add the ability to patch external dependency files
@@ -50,7 +51,7 @@
 
 ## High Priority
 - Use execv* directly when doing `runcpp2 run` to allow debugging instead of forking, not sure about windows
-- Allow running multiple instances of runcpp2
+- Lock file for allowing multiple runcpp2 being ran
 - Expose/rename "InternalExecutableShared" and change BuildType to be platform map
     - This ties to the warning in `CompilingLinking.cpp:619`
 - Update `FileProperties.hpp` to use list of string for prefix and extension
