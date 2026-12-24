@@ -148,6 +148,7 @@ DS::Result<void> GenerateDefaultYAMLs(const std::string runcpp2Path, const std::
         "./DefaultYAMLs/Default/clang++.yaml",
         "./DefaultYAMLs/Default/g++.yaml",
         "./DefaultYAMLs/Default/vs2022_v17+.yaml",
+        "./DefaultYAMLs/Default/vs2026_v18+.yaml",
     };
     
     std::error_code ec;
@@ -179,7 +180,8 @@ DS::Result<void> GenerateDefaultYAMLs(const std::string runcpp2Path, const std::
                         " ./DefaultYAMLs/Default/clang.yaml Clang " +
                         " ./DefaultYAMLs/Default/clang++.yaml ClangPlusPlus " +
                         " ./DefaultYAMLs/Default/g++.yaml G_PlusPlus " +
-                        " ./DefaultYAMLs/Default/vs2022_v17+.yaml Vs2022_v17Plus ";
+                        " ./DefaultYAMLs/Default/vs2022_v17+.yaml Vs2022_v17Plus " + 
+                        " ./DefaultYAMLs/Default/vs2026_v18+.yaml Vs2026_v18Plus ";
     
     std::string output = RunAndGetOutput(cmd).DS_TRY();
     FILE* defaultYamlFile = fopen("./Src/runcpp2/DefaultYAMLs.c", "w");
@@ -210,7 +212,7 @@ DS::Result<void> Main(int argc, char** argv)
         std::string runcpp2Path = "runcpp2";
     #endif
     
-    std::string configVersion = "5";
+    std::string configVersion = "6";
     bool warnError = true;
     bool info = false;
     bool rebuild = false;

@@ -2,7 +2,7 @@
 
 # https://learn.microsoft.com/en-us/cpp/overview/compiler-versions?view=msvc-170
 Name: "vs2022_v17+"
-NameAliases: ["msvc1930+", "msvc"]
+NameAliases: ["msvc1930+"]
 FileExtensions: [.cpp, .cc, .cxx, .c]
 Languages: ["c", "c++"]
 Import: "./CommonFileTypes.yaml"
