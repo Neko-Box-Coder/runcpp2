@@ -242,10 +242,29 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
-        <a href="../guides/basics/" class="md-tabs__link">
+        <a href="../guides/getting_started/" class="md-tabs__link">
           
   
   
@@ -420,6 +439,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -436,10 +482,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -457,8 +503,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -467,6 +513,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -503,42 +577,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../guides/building_project_sources/" class="md-nav__link">
+      <a href="../guides/intermediates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build Info Basics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../guides/external_dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Build Info Intermediates
+    Intermediates
   
 
     
@@ -566,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-    Scriptable Pipeline
+    Scriptable Build
   
 
     
@@ -809,10 +855,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#overridecompileflags" class="md-nav__link">
+  <a href="#compileflags" class="md-nav__link">
     <span class="md-ellipsis">
       
-        OverrideCompileFlags
+        CompileFlags
       
     </span>
   </a>
@@ -820,10 +866,10 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#overridelinkflags" class="md-nav__link">
+  <a href="#linkflags" class="md-nav__link">
     <span class="md-ellipsis">
       
-        OverrideLinkFlags
+        LinkFlags
       
     </span>
   </a>
@@ -1264,7 +1310,7 @@
 <li>Type: <code>bool</code></li>
 <li>Optional: <code>true</code></li>
 <li>Default: <code>false</code></li>
-<li>Description: Whether to pass the main file path as the second parameter when running in additional to the binary path.</li>
+<li>Description: Whether to pass the main file path as the second parameter when running</li>
 </ul>
 <details class="example">
 <summary>Example</summary>
@@ -1309,7 +1355,7 @@
 <li>Type: <a href="#platform-profile-list" target="_blank">Platform Profile List</a></li>
 <li>Optional: <code>true</code></li>
 <li>Default: None</li>
-<li>Description: Allowed profiles for the project for each platform. Any profiles will be used if none is specified for the platform.</li>
+<li>Description: Allowed profiles for the project for each platform. Any profiles will be used if a given platform is not specified.</li>
 </ul>
 <details class="example">
 <summary>Example</summary>
@@ -1365,7 +1411,7 @@
 </span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">VarName1</span><span class="p">:</span><span class="w"> </span><span class="s">"Some</span><span class="nv"> </span><span class="s">string</span><span class="nv"> </span><span class="s">{Param1}</span><span class="nv"> </span><span class="s">substitution"</span>
 </span></code></pre></div>
 </details>
-<h3 id="overridecompileflags"><code>OverrideCompileFlags</code></h3>
+<h3 id="compileflags"><code>CompileFlags</code></h3>
 <ul>
 <li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with child fields</li>
 <li>Optional: <code>true</code></li>
@@ -1391,7 +1437,7 @@
 </ul>
 <details class="example">
 <summary>Example</summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">OverrideCompileFlags</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">CompileFlags</span><span class="p">:</span>
 </span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nt">DefaultPlatform</span><span class="p">:</span>
 </span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span>
 </span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">            </span><span class="nt">Remove</span><span class="p">:</span><span class="w"> </span><span class="s">"-flagA</span><span class="nv"> </span><span class="s">-flagB"</span>
@@ -1402,7 +1448,7 @@
 <summary>Todo</summary>
 <p>Rename this to CompileFlags</p>
 </details>
-<h3 id="overridelinkflags"><code>OverrideLinkFlags</code></h3>
+<h3 id="linkflags"><code>LinkFlags</code></h3>
 <ul>
 <li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with child fields</li>
 <li>Optional: <code>true</code></li>
@@ -1428,7 +1474,7 @@
 </ul>
 <details class="example">
 <summary>Example</summary>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">OverrideLinkFlags</span><span class="p">:</span>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">LinkFlags</span><span class="p">:</span>
 </span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="nt">DefaultPlatform</span><span class="p">:</span>
 </span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span>
 </span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">            </span><span class="nt">Remove</span><span class="p">:</span><span class="w"> </span><span class="s">"-flagA</span><span class="nv"> </span><span class="s">-flagB"</span>
@@ -1491,7 +1537,7 @@
 <li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with <code>string[]</code></li>
 <li>Optional: <code>true</code></li>
 <li>Default: None</li>
-<li>Description: Setup commands are run once before the project is first built. These commands are run at the main file's location when no build directory exists.</li>
+<li>Description: Setup commands are run once before the project is first built. These commands are run at the main file's location.</li>
 </ul>
 <details class="example">
 <summary>Example</summary>
@@ -1536,7 +1582,7 @@
 <li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with <code>string[]</code></li>
 <li>Optional: <code>true</code></li>
 <li>Default: None</li>
-<li>Description: The cleanup commands used for cleaning up for each platform and profile. This runs when <code>runcpp2 reset ...</code> is used.</li>
+<li>Description: The cleanup commands used for cleaning up for each platform and profile. These commands are run at the main file's location.</li>
 </ul>
 <details class="example">
 <summary>Example</summary>
@@ -1655,7 +1701,10 @@
 <li>Type: <code>map</code></li>
 <li>Optional: <code>true</code></li>
 <li>Default: None</li>
-<li>Description: Parameters are user supplied input that can be substituted into any keys or values, with the syntax of <code>{&lt;parameter name&gt;}</code>. This is only applied to the same file.</li>
+<li>Description: Parameters are user supplied input that can be substituted into any keys or values, with the syntax of <code>{&lt;parameter name&gt;}</code>. This is only applied to the <em>same</em> file.<ul>
+<li>To escape '{' and '}' to avoid substitution, simply repeat the '{' or '}' character again. So to escape <code>"${MyBashVariable}"</code>, it will become <code>"${{MyBashVariable}}"</code> </li>
+</ul>
+</li>
 <li><code>map</code> Key: Name of the parameter</li>
 <li>Child Fields:<ul>
 <li><code>Optional</code><ul>
@@ -1681,7 +1730,7 @@
 </li>
 <li><code>Constraint</code><ul>
 <li>Type: <code>string</code> or <code>string[]</code></li>
-<li>Optional: <code>true</code></li>
+<li>Optional: <code>false</code></li>
 <li>Default: <code>"None"</code></li>
 <li>Description: Constraint of this parameter value. An array means a multiple choice constraint. Can be one of the following:<ul>
 <li><code>"None"</code>: No constraint</li>
@@ -1747,7 +1796,6 @@
 <li>If this contains an array parameter value, then this will become an array variable and can only be used in config values that expect an array; where the content of this variable will be repeated with the corresponding array parameter value.</li>
 <li>If there are multiple array parameters present, they <em>must</em> have the same length. </li>
 <li>If a mixture of array and non array parameters are present, then the same non array parameters will be substituted for each iteration.</li>
-<li>To escape '{' and '}' to avoid substitutioon, simply repeat the '{' or '}' character again. So to escape <code>"${MyBashVariable}"</code>, it will become <code>"${{MyBashVariable}}"</code> </li>
 </ul>
 </li>
 </ul>
@@ -1771,11 +1819,9 @@
 <p>Conditional variables</p>
 </details>
 <h3 id="dependency"><code>Dependency</code></h3>
-<ul>
-<li>
-<p>Type: <code>map</code></p>
 <h4 id="name"><code>Name</code></h4>
 <ul>
+<li>Type: <code>map</code></li>
 <li>Type: <code>string</code></li>
 <li>Optional: <code>false</code>, <code>true</code> only if <code>Source.ImportPath</code> is specified</li>
 <li>Default: None</li>
@@ -1806,7 +1852,8 @@ All other fields in <code>Dependency</code> (Name, Platforms, etc...) are not ne
 field exists. <ul>
 <li>For Git source: Path is relative to the git repository root. </li>
 <li>For Local source: Path is relative to the path specified under <code>Local</code>. </li>
-<li>If neither source exists, local source with main file directory is assumed.</li>
+<li>For Link source: Path is relative to the path where the extraction happens</li>
+<li>If no explicit source exists, local source with main file directory is assumed.</li>
 </ul>
 </li>
 </ul>
@@ -1815,7 +1862,7 @@ field exists. <ul>
 <p><code>Git</code></p>
 <ul>
 <li>Type: <code>map</code> with child fields</li>
-<li>Optional: <code>true</code> if <code>ImportPath</code> is specified or <code>Local</code> is specified</li>
+<li>Optional: <code>true</code> if <code>ImportPath</code> is specified. Cannot coexists with <code>Local</code>/<code>Link</code>/<code>System</code>.</li>
 <li>Default: None</li>
 <li>Description: Dependency or import YAML file exists in a git server, and needs to be cloned to build directory</li>
 <li>
@@ -1866,7 +1913,7 @@ field exists. <ul>
 </li>
 <li>Optional: <code>true</code></li>
 <li>Default: <code>Shallow</code></li>
-<li>Description: Initialization type for all the submodules recursively </li>
+<li>Description: Initialization type for all the submodules recursively.</li>
 </ul>
 </li>
 </ul>
@@ -1877,7 +1924,7 @@ field exists. <ul>
 <p><code>Local</code></p>
 <ul>
 <li>Type: <code>map</code> with child fields</li>
-<li>Optional: <code>true</code> if <code>ImportPath</code> is specified or <code>Git</code> is specified</li>
+<li>Optional: <code>true</code> if <code>ImportPath</code> is specified. Cannot coexists with <code>Git</code>/<code>Link</code>/<code>System</code>.</li>
 <li>Default: None</li>
 <li>Description: Dependency or import YAML file exists in local filesystem directory, and needs to be copied to build directory</li>
 <li>
@@ -1886,7 +1933,7 @@ field exists. <ul>
 <li>
 <p><code>Path</code></p>
 <ul>
-<li>Type: <code>string</code></li>
+<li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with <code>string</code></li>
 <li>Optional: <code>false</code></li>
 <li>Default: None</li>
 <li>Description: Path to the library directory</li>
@@ -1905,6 +1952,51 @@ field exists. <ul>
 <li>Optional: <code>true</code></li>
 <li>Default: <code>Auto</code></li>
 <li>Description: How to handle copying files to build directory</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><code>Link</code></p>
+<ul>
+<li>Type: <code>map</code> with child fields</li>
+<li>Optional: <code>true</code> if <code>ImportPath</code> is specified. Cannot coexists with <code>Git</code>/<code>Local</code>/<code>System</code>.</li>
+<li>Default: None</li>
+<li>Description: Archived dependency or import YAML file exists in http/https link, which will be downloaded via curl, and extracts with the corresponding executable.</li>
+<li>Child Fields: <ul>
+<li><code>URL</code><ul>
+<li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with <code>string</code></li>
+<li>Optional: <code>false</code></li>
+<li>Default: None</li>
+<li>Description: URL link to download the archive</li>
+</ul>
+</li>
+<li><code>Name</code><ul>
+<li>Type: <code>string</code></li>
+<li>Optional: <code>false</code></li>
+<li>Default: None</li>
+<li>Description: <strong>Unique</strong> name of the directory to be perform extraction of the archive</li>
+</ul>
+</li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<p><code>System</code></p>
+<ul>
+<li>Type: <code>map</code> with child fields</li>
+<li>Optional: <code>true</code>. Not compatible with <code>ImportPath</code>, <code>Git</code>/<code>Local</code>/<code>Link</code>/<code>System</code></li>
+<li>Default: None</li>
+<li>Description: System dependency to be linked against. This is needed since some compiler toolchains use different syntax for linking system libraries. <code>LibraryType</code> must be set to <code>System</code>. The <code>Name</code> child field under this corresponds to <code>{Stage.Input.Dep.System.Name}</code> for profile to be used during link stage.</li>
+<li>Child Fields:<ul>
+<li><code>Name</code><ul>
+<li>Type: <a href="#platform-profile-map" target="_blank">Platform Profile Map</a> with <code>string</code></li>
+<li>Optional: <code>false</code></li>
+<li>Default: None</li>
+<li>Description: The actual link name (without any compiler flag prefix) to be used</li>
 </ul>
 </li>
 </ul>
@@ -1959,7 +2051,7 @@ field exists. <ul>
 <li>Type: <code>string[]</code></li>
 <li>Optional: <code>true</code></li>
 <li>Default: None</li>
-<li>Description: The library names to be searched for when linking against the project. Binaries with linkable extension that contains one of the names will be linked.</li>
+<li>Description: The library names to be searched for when linking against the project. linkable binaries (matched by extension) with names that <em>contains</em> one of the names will be linked.</li>
 </ul>
 </li>
 <li><code>ExcludeLibraryNames</code><ul>
@@ -2045,8 +2137,6 @@ field exists. <ul>
 <li>Default: None</li>
 <li>Description: Files to be copied to next to output binary for each platform and profile</li>
 </ul>
-</li>
-</ul>
 <h2 id="template">Template</h2>
 <div class="language-yaml highlight"><pre><span></span><code><span id="__span-28-1"><a id="__codelineno-28-1" name="__codelineno-28-1" href="#__codelineno-28-1"></a><span class="c1"># See https://neko-box-coder.github.io/runcpp2/latest/build_settings/ for full reference</span>
 </span><span id="__span-28-2"><a id="__codelineno-28-2" name="__codelineno-28-2" href="#__codelineno-28-2"></a><span class="c1"># The following are example values for each field</span>
@@ -2074,11 +2164,11 @@ field exists. <ul>
 </span><span id="__span-28-24"><a id="__codelineno-28-24" name="__codelineno-28-24" href="#__codelineno-28-24"></a><span class="c1"># Variables:</span>
 </span><span id="__span-28-25"><a id="__codelineno-28-25" name="__codelineno-28-25" href="#__codelineno-28-25"></a><span class="c1">#     VarName1: "Some string {Param1} substitution"</span>
 </span><span id="__span-28-26"><a id="__codelineno-28-26" name="__codelineno-28-26" href="#__codelineno-28-26"></a>
-</span><span id="__span-28-27"><a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a><span class="c1"># OverrideCompileFlags:</span>
+</span><span id="__span-28-27"><a id="__codelineno-28-27" name="__codelineno-28-27" href="#__codelineno-28-27"></a><span class="c1"># CompileFlags:</span>
 </span><span id="__span-28-28"><a id="__codelineno-28-28" name="__codelineno-28-28" href="#__codelineno-28-28"></a><span class="c1">#     Remove: ""</span>
 </span><span id="__span-28-29"><a id="__codelineno-28-29" name="__codelineno-28-29" href="#__codelineno-28-29"></a><span class="c1">#     Append: ""</span>
 </span><span id="__span-28-30"><a id="__codelineno-28-30" name="__codelineno-28-30" href="#__codelineno-28-30"></a>
-</span><span id="__span-28-31"><a id="__codelineno-28-31" name="__codelineno-28-31" href="#__codelineno-28-31"></a><span class="c1"># OverrideLinkFlags:</span>
+</span><span id="__span-28-31"><a id="__codelineno-28-31" name="__codelineno-28-31" href="#__codelineno-28-31"></a><span class="c1"># LinkFlags:</span>
 </span><span id="__span-28-32"><a id="__codelineno-28-32" name="__codelineno-28-32" href="#__codelineno-28-32"></a><span class="c1">#     Remove: ""</span>
 </span><span id="__span-28-33"><a id="__codelineno-28-33" name="__codelineno-28-33" href="#__codelineno-28-33"></a><span class="c1">#     Append: ""</span>
 </span><span id="__span-28-34"><a id="__codelineno-28-34" name="__codelineno-28-34" href="#__codelineno-28-34"></a>

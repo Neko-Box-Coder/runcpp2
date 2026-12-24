@@ -11,10 +11,10 @@
         <link rel="canonical" href="https://neko-box-coder.github.io/runcpp2/latest/guides/basics/">
       
       
-        <link rel="prev" href="../..">
+        <link rel="prev" href="../getting_started/">
       
       
-        <link rel="next" href="../building_project_sources/">
+        <link rel="next" href="../intermediates/">
       
       
         
@@ -241,13 +241,32 @@
   
   
   
+  
+    <li class="md-tabs__item">
+      <a href="../../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
     
   
   
     
     
       <li class="md-tabs__item md-tabs__item--active">
-        <a href="./" class="md-tabs__link">
+        <a href="../getting_started/" class="md-tabs__link">
           
   
   
@@ -418,6 +437,33 @@
       
   
   
+  
+  
+    <li class="md-nav__item">
+      <a href="../../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
     
   
   
@@ -439,10 +485,10 @@
       
         
         
-        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" checked>
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" checked>
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="">
             
   
   
@@ -460,8 +506,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -470,6 +516,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -538,10 +612,10 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
       
         <li class="md-nav__item">
-  <a href="#main-file" class="md-nav__link">
+  <a href="#build-type" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Main File
+        Build Type
       
     </span>
   </a>
@@ -549,10 +623,10 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#error-feedback" class="md-nav__link">
+  <a href="#required-profiles" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Error Feedback
+        Required Profiles
       
     </span>
   </a>
@@ -560,44 +634,77 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#platforms-and-profiles" class="md-nav__link">
+  <a href="#compile-and-link-flags" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Platforms And Profiles
+        Compile And Link Flags
       
     </span>
   </a>
   
-    <nav class="md-nav" aria-label="Platforms And Profiles">
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#source-files-and-include-paths" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Source Files And Include Paths
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#defines" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Defines
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#adding-command-hooks" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Adding Command Hooks
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#importing-fields" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Importing Fields
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#parameters-variables" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Parameters &amp; Variables
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="Parameters &amp; Variables">
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#list-of-platforms" class="md-nav__link">
+  <a href="#profile-specific-parameters" class="md-nav__link">
     <span class="md-ellipsis">
       
-        List Of Platforms
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#default-profiles" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Default Profiles
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
-  <a href="#specifying-build-info-values" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Specifying Build Info Values
+        Profile Specific Parameters
       
     </span>
   </a>
@@ -625,42 +732,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../building_project_sources/" class="md-nav__link">
+      <a href="../intermediates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build Info Basics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../external_dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Build Info Intermediates
+    Intermediates
   
 
     
@@ -688,7 +767,7 @@
   <span class="md-ellipsis">
     
   
-    Scriptable Pipeline
+    Scriptable Build
   
 
     
@@ -838,123 +917,225 @@
 
 
 <h1 id="basics">Basics</h1>
-<h2 id="main-file">Main File</h2>
-<p>A main file is the file that runcpp2 uses. It can either be a standalone build info yaml file or a 
-source file (which contains build info yaml as inline comment, optionally).</p>
-<p>To embedding build info as an inline comment, simply put <code>runcpp2</code> in the first line, whether it is 
-a block comment or line comment (with or without space).</p>
-<details class="example" open="open">
-<summary>Example</summary>
-<div class="language-cpp highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="cm">/*runcpp2</span>
-</span><span id="__span-0-2"><a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a><span class="cm">RequiredProfiles:</span>
-</span><span id="__span-0-3"><a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a><span class="cm">    Windows: ["msvc"]</span>
-</span><span id="__span-0-4"><a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a><span class="cm">    Unix: ["g++"]</span>
-</span><span id="__span-0-5"><a id="__codelineno-0-5" name="__codelineno-0-5" href="#__codelineno-0-5"></a><span class="cm">*/</span>
-</span><span id="__span-0-6"><a id="__codelineno-0-6" name="__codelineno-0-6" href="#__codelineno-0-6"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">()</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="k">return</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
-</span></code></pre></div>
-</details>
-<p>A single main file can only produce a single binary output, with the same name as the main file.</p>
-<p>Suppose you have a c++ file called <code>main.cpp</code>, you can run it immediately by doing </p>
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a>runcpp2<span class="w"> </span>run<span class="w"> </span>./main.cpp<span class="w"> </span>&lt;Arguments&gt;
+<p>This page describes how to specify the most common options for the build info.</p>
+<h2 id="build-type">Build Type</h2>
+<p>The <code>BuildType</code> setting specifies what type of output to build. Here are the supported types:</p>
+<ul>
+<li><strong>Executable</strong> (default)</li>
+<li><strong>Static</strong></li>
+<li><strong>Shared</strong></li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nt">BuildType</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">Static</span>
 </span></code></pre></div>
 <div class="admonition note">
 <p class="admonition-title">Note</p>
-<p>On Unix, if you have added runcpp2 to your PATH and add this line 
-<code>//bin/true;runcpp2 run "$0" "$@"; exit $?;</code> 
-to the top of your script, you can run the script directly by <code>./main.cpp &lt;arguments&gt;</code></p>
-<details class="example">
+<p>If not specified, the default build type is Executable.</p>
+</div>
+<hr />
+<h2 id="required-profiles">Required Profiles</h2>
+<p>A profile represents a compiler/linker toolchain. You can set what profiles are allowed to 
+compile/link this project. For example</p>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-1-1"><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="nt">RequiredProfiles</span><span class="p">:</span><span class="w"> </span>
+</span><span id="__span-1-2"><a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="w">    </span><span class="nt">Windows</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"g++"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"msvc"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-3"><a id="__codelineno-1-3" name="__codelineno-1-3" href="#__codelineno-1-3"></a><span class="w">    </span><span class="nt">Linux</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"g++"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-1-4"><a id="__codelineno-1-4" name="__codelineno-1-4" href="#__codelineno-1-4"></a><span class="w">    </span><span class="nt">MacOS</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"g++"</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<hr />
+<h2 id="compile-and-link-flags">Compile And Link Flags</h2>
+<p>You can modify compile and link flags using <code>CompileFlags</code> and <code>LinkFlags</code>. 
+Each setting supports two operations:</p>
+<ul>
+<li><code>Append</code>: Add additional flags in addition to the profile default flags</li>
+<li><code>Remove</code>: Remove flags from the profile default flags</li>
+</ul>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="nt">CompileFlags</span><span class="p">:</span>
+</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="w">    </span><span class="nt">Windows</span><span class="p">:</span>
+</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="w">        </span><span class="s">"msvc"</span><span class="p p-Indicator">:</span>
+</span><span id="__span-2-4"><a id="__codelineno-2-4" name="__codelineno-2-4" href="#__codelineno-2-4"></a><span class="w">            </span><span class="nt">Remove</span><span class="p">:</span><span class="w"> </span><span class="s">"/W3"</span><span class="w">        </span><span class="c1"># Remove default warning level</span>
+</span><span id="__span-2-5"><a id="__codelineno-2-5" name="__codelineno-2-5" href="#__codelineno-2-5"></a><span class="w">            </span><span class="nt">Append</span><span class="p">:</span><span class="w"> </span><span class="s">"/W4</span><span class="nv"> </span><span class="s">/WX"</span><span class="w">    </span><span class="c1"># Use W4 and treat warnings as errors</span>
+</span><span id="__span-2-6"><a id="__codelineno-2-6" name="__codelineno-2-6" href="#__codelineno-2-6"></a><span class="w">    </span><span class="nt">DefaultPlatform</span><span class="p">:</span>
+</span><span id="__span-2-7"><a id="__codelineno-2-7" name="__codelineno-2-7" href="#__codelineno-2-7"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span>
+</span><span id="__span-2-8"><a id="__codelineno-2-8" name="__codelineno-2-8" href="#__codelineno-2-8"></a><span class="w">            </span><span class="nt">Append</span><span class="p">:</span><span class="w"> </span><span class="s">"-Wall</span><span class="nv"> </span><span class="s">-Wextra</span><span class="nv"> </span><span class="s">-Werror"</span>
+</span><span id="__span-2-9"><a id="__codelineno-2-9" name="__codelineno-2-9" href="#__codelineno-2-9"></a>
+</span><span id="__span-2-10"><a id="__codelineno-2-10" name="__codelineno-2-10" href="#__codelineno-2-10"></a><span class="nt">LinkFlags</span><span class="p">:</span>
+</span><span id="__span-2-11"><a id="__codelineno-2-11" name="__codelineno-2-11" href="#__codelineno-2-11"></a><span class="w">    </span><span class="nt">Linux</span><span class="p">:</span>
+</span><span id="__span-2-12"><a id="__codelineno-2-12" name="__codelineno-2-12" href="#__codelineno-2-12"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span>
+</span><span id="__span-2-13"><a id="__codelineno-2-13" name="__codelineno-2-13" href="#__codelineno-2-13"></a><span class="w">            </span><span class="nt">Append</span><span class="p">:</span><span class="w"> </span><span class="s">"-Wl,-rpath,\\$ORIGIN"</span><span class="w">    </span><span class="c1"># Add rpath for shared libraries</span>
+</span></code></pre></div>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>Flag modifications are passed directly to the shell. Be cautious when using variables or 
+user-provided input in your build commands.</p>
+</div>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>The default flags for each profile can be found in your user config file. 
+Run <code>runcpp2 show-config-path</code> to locate it.</p>
+</div>
+<hr />
+<h2 id="source-files-and-include-paths">Source Files And Include Paths</h2>
+<p>You can specify source files and include paths using <code>SourceFiles</code> and <code>IncludePaths</code>. If you main 
+file is a source file (i.e. .cpp or .c), then it is included as a source file implicitly.</p>
+<p>All paths are relative to main file's location, for example</p>
+<details class="example" open="open">
 <summary>Example</summary>
-<div class="language-cpp highlight"><span class="filename">main.cpp</span><pre><span></span><code><span id="__span-2-1"><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a><span class="c1">//bin/true;runcpp2 run "$0" "$@"; exit $?;</span>
-</span><span id="__span-2-2"><a id="__codelineno-2-2" name="__codelineno-2-2" href="#__codelineno-2-2"></a><span class="cp">#include</span><span class="w"> </span><span class="cpf">&lt;iostream&gt;</span>
-</span><span id="__span-2-3"><a id="__codelineno-2-3" name="__codelineno-2-3" href="#__codelineno-2-3"></a><span class="kt">int</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="kt">int</span><span class="p">,</span><span class="w"> </span><span class="kt">char</span><span class="o">**</span><span class="p">)</span><span class="w"> </span><span class="p">{</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">cout</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="s">"Hello World"</span><span class="w"> </span><span class="o">&lt;&lt;</span><span class="w"> </span><span class="n">std</span><span class="o">::</span><span class="n">endl</span><span class="p">;</span><span class="w"> </span><span class="p">}</span>
+<div class="language-text highlight"><span class="filename">Project Structure</span><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>project/
+</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>├── main.cpp
+</span><span id="__span-3-3"><a id="__codelineno-3-3" name="__codelineno-3-3" href="#__codelineno-3-3"></a>├── main.yaml
+</span><span id="__span-3-4"><a id="__codelineno-3-4" name="__codelineno-3-4" href="#__codelineno-3-4"></a>├── src/
+</span><span id="__span-3-5"><a id="__codelineno-3-5" name="__codelineno-3-5" href="#__codelineno-3-5"></a>│   └── utils.cpp
+</span><span id="__span-3-6"><a id="__codelineno-3-6" name="__codelineno-3-6" href="#__codelineno-3-6"></a>│   └── helper.cpp
+</span><span id="__span-3-7"><a id="__codelineno-3-7" name="__codelineno-3-7" href="#__codelineno-3-7"></a>└── include/
+</span><span id="__span-3-8"><a id="__codelineno-3-8" name="__codelineno-3-8" href="#__codelineno-3-8"></a>    └── utils.hpp
+</span><span id="__span-3-9"><a id="__codelineno-3-9" name="__codelineno-3-9" href="#__codelineno-3-9"></a>    └── helper.hpp
+</span></code></pre></div>
+<div class="language-yaml highlight"><span class="filename">main.yaml</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a><span class="nt">SourceFiles</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./src/utils.cpp"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"./src/helper.cpp"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-4-2"><a id="__codelineno-4-2" name="__codelineno-4-2" href="#__codelineno-4-2"></a><span class="nt">IncludePaths</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./include"</span><span class="p p-Indicator">]</span>
 </span></code></pre></div>
 </details>
-</div>
-<p>For full reference on all the available build info options, see 
-<a href="../../build_settings/" target="_blank">Build Info Reference</a></p>
-<p>A build info template can also be generated with the following command
-<div class="language-shell highlight"><pre><span></span><code><span id="__span-3-1"><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>runcpp2<span class="w"> </span>template<span class="w"> </span>./main.cpp<span class="w">   </span><span class="c1"># Embeds the build settings template as comment</span>
-</span><span id="__span-3-2"><a id="__codelineno-3-2" name="__codelineno-3-2" href="#__codelineno-3-2"></a>runcpp2<span class="w"> </span>template<span class="w"> </span>./main.yaml<span class="w">  </span><span class="c1"># Creates the build settings template as dedicated yaml file</span>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>You can specify different source files for different platforms/profiles:
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">SourceFiles</span><span class="p">:</span>
+</span><span id="__span-5-2"><a id="__codelineno-5-2" name="__codelineno-5-2" href="#__codelineno-5-2"></a><span class="w">    </span><span class="nt">Windows</span><span class="p">:</span>
+</span><span id="__span-5-3"><a id="__codelineno-5-3" name="__codelineno-5-3" href="#__codelineno-5-3"></a><span class="w">        </span><span class="s">"msvc"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./src/windows_impl.cpp"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-5-4"><a id="__codelineno-5-4" name="__codelineno-5-4" href="#__codelineno-5-4"></a><span class="w">    </span><span class="nt">Unix</span><span class="p">:</span>
+</span><span id="__span-5-5"><a id="__codelineno-5-5" name="__codelineno-5-5" href="#__codelineno-5-5"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./src/unix_impl.cpp"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-5-6"><a id="__codelineno-5-6" name="__codelineno-5-6" href="#__codelineno-5-6"></a><span class="nt">IncludePaths</span><span class="p">:</span>
+</span><span id="__span-5-7"><a id="__codelineno-5-7" name="__codelineno-5-7" href="#__codelineno-5-7"></a><span class="w">    </span><span class="nt">Windows</span><span class="p">:</span>
+</span><span id="__span-5-8"><a id="__codelineno-5-8" name="__codelineno-5-8" href="#__codelineno-5-8"></a><span class="w">        </span><span class="s">"msvc"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./include/win/msvc"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-5-9"><a id="__codelineno-5-9" name="__codelineno-5-9" href="#__codelineno-5-9"></a><span class="w">    </span><span class="nt">Unix</span><span class="p">:</span>
+</span><span id="__span-5-10"><a id="__codelineno-5-10" name="__codelineno-5-10" href="#__codelineno-5-10"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"./include/unix/gcc"</span><span class="p p-Indicator">]</span>
 </span></code></pre></div></p>
-<hr />
-<h2 id="error-feedback">Error Feedback</h2>
-<p>If you want a live error feedback, you can use "watch" mode.</p>
-<div class="language-shell highlight"><span class="filename">shell</span><pre><span></span><code><span id="__span-4-1"><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>runcpp2<span class="w"> </span>watch<span class="w"> </span>./main.cpp
-</span></code></pre></div>
-<hr />
-<h2 id="platforms-and-profiles">Platforms And Profiles</h2>
-<p>A platform represents a single host operating systems (not the target platform).</p>
-<p>A profile represents a single configuration of compiler/linker toolchain.</p>
-<h3 id="list-of-platforms">List Of Platforms</h3>
-<p>runcpp2 supports the following platforms:</p>
-<ul>
-<li>Windows</li>
-<li>Linux</li>
-<li>MacOS</li>
-<li>Unix (Linux and MacOS)</li>
-</ul>
-<details class="todo">
-<summary>Todo</summary>
-<p>Custom platforms</p>
-</details>
-<h3 id="default-profiles">Default Profiles</h3>
-<p>Below are the built-in profiles:</p>
-<ul>
-<li><strong>g++</strong>: GNU c++ compiler (with alias "mingw")</li>
-<li><strong>vs2022_v17+</strong>: Visual Studio 2022 compiler (with aliases "msvc1930+", "msvc")</li>
-<li><strong>clang++</strong></li>
-<li><strong>clang</strong></li>
-</ul>
-<p>Custom profiles can be added by editing the user config file. For full reference, see 
-<a href="../../user_config/" target="_blank">User Config Reference</a></p>
-<p>You can find all the profiles in the directory returned by <code>runcpp2 show-config-path</code></p>
-<h3 id="specifying-build-info-values">Specifying Build Info Values</h3>
-<p>You can specify a value that applies to all platforms and profiles like so</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-5-1"><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a><span class="nt">Defines</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"MyDefine=1"</span><span class="p p-Indicator">]</span>
-</span></code></pre></div>
-<p>However, you can also specify a value per platform/profile with the following syntax</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="nt">&lt;Setting Name&gt;</span><span class="p">:</span>
-</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="w">    </span><span class="nt">&lt;Platform A&gt;</span><span class="p">:</span>
-</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="w">        </span><span class="nt">&lt;Profile A&gt;</span><span class="p">:</span>
-</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="w">            </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="w">    </span><span class="nt">&lt;Platform B&gt;</span><span class="p">:</span>
-</span><span id="__span-6-6"><a id="__codelineno-6-6" name="__codelineno-6-6" href="#__codelineno-6-6"></a><span class="w">        </span><span class="nt">&lt;Profile B&gt;</span><span class="p">:</span>
-</span><span id="__span-6-7"><a id="__codelineno-6-7" name="__codelineno-6-7" href="#__codelineno-6-7"></a><span class="w">            </span><span class="l l-Scalar l-Scalar-Plain">...</span>
-</span></code></pre></div>
-<p>For example</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">Defines</span><span class="p">:</span>
-</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="w">    </span><span class="nt">Windows</span><span class="p">:</span>
-</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"OS=Windows"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Compiler=g++"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="w">        </span><span class="s">"msvc"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"OS=Windows"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Compiler=msvc"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-7-5"><a id="__codelineno-7-5" name="__codelineno-7-5" href="#__codelineno-7-5"></a><span class="w">    </span><span class="nt">Linux</span><span class="p">:</span>
-</span><span id="__span-7-6"><a id="__codelineno-7-6" name="__codelineno-7-6" href="#__codelineno-7-6"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"OS=Linux"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Compiler=g++"</span><span class="p p-Indicator">]</span>
-</span></code></pre></div>
-<p>You can also specify values that apply to all platforms or profiles with the following keywords</p>
-<ul>
-<li><strong>DefaultPlatform</strong>: Settings that apply to any platform that doesn't have explicit settings</li>
-<li><strong>DefaultProfile</strong>: Settings that apply to any profile that doesn't have explicit settings</li>
-</ul>
-<p>For example</p>
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">Defines</span><span class="p">:</span>
-</span><span id="__span-8-2"><a id="__codelineno-8-2" name="__codelineno-8-2" href="#__codelineno-8-2"></a><span class="w">    </span><span class="nt">DefaultPlatform</span><span class="p">:</span>
-</span><span id="__span-8-3"><a id="__codelineno-8-3" name="__codelineno-8-3" href="#__codelineno-8-3"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Compiler=g++"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-8-4"><a id="__codelineno-8-4" name="__codelineno-8-4" href="#__codelineno-8-4"></a><span class="w">        </span><span class="s">"msvc"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Compiler=msvc"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-8-5"><a id="__codelineno-8-5" name="__codelineno-8-5" href="#__codelineno-8-5"></a><span class="w">        </span><span class="nt">DefaultProfile</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Compiler=other"</span><span class="p p-Indicator">]</span>
-</span></code></pre></div>
-<p>in this case <code>Compiler</code> is defined to the name of the profile regardless of which platform you are on, 
-unless you are using a profile that is not <code>g++</code> or <code>msvc</code> in which case it will be defined as <code>other</code> 
-instead.</p>
-<div class="admonition important">
-<p class="admonition-title">Important</p>
-<p>DefaultPlatform and DefaultProfile settings are not additive. For example:
-<div class="language-yaml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nt">Defines</span><span class="p">:</span>
-</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="w">    </span><span class="nt">DefaultPlatform</span><span class="p">:</span>
-</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="w">        </span><span class="nt">DefaultProfile</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"A=1"</span><span class="p p-Indicator">]</span>
-</span><span id="__span-9-4"><a id="__codelineno-9-4" name="__codelineno-9-4" href="#__codelineno-9-4"></a><span class="w">        </span><span class="s">"g++"</span><span class="p p-Indicator">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"B=1"</span><span class="p p-Indicator">]</span>
-</span></code></pre></div>
-When using g++, only <code>A</code> is defined (Not both <code>A</code> and <code>B</code>).
-When using any other profile, only <code>B</code> is defined.</p>
 </div>
+<hr />
+<h2 id="defines">Defines</h2>
+<p>You can add preprocessor definitions using the <code>Defines</code> field. Defines can be specified with or 
+without values, for different platforms/profiles:</p>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-6-1"><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a><span class="c1"># For DefaultPlatform &amp; DefaultProfile</span>
+</span><span id="__span-6-2"><a id="__codelineno-6-2" name="__codelineno-6-2" href="#__codelineno-6-2"></a><span class="nt">Defines</span><span class="p">:</span>
+</span><span id="__span-6-3"><a id="__codelineno-6-3" name="__codelineno-6-3" href="#__codelineno-6-3"></a><span class="p p-Indicator">-</span><span class="w">   </span><span class="s">"DEBUG"</span><span class="w">                    </span><span class="c1"># Define without value (#define DEBUG)</span>
+</span><span id="__span-6-4"><a id="__codelineno-6-4" name="__codelineno-6-4" href="#__codelineno-6-4"></a><span class="p p-Indicator">-</span><span class="w">   </span><span class="s">"VERSION_MAJOR=1"</span><span class="w">          </span><span class="c1"># Define with value (#define VERSION_MAJOR 1)</span>
+</span><span id="__span-6-5"><a id="__codelineno-6-5" name="__codelineno-6-5" href="#__codelineno-6-5"></a><span class="p p-Indicator">-</span><span class="w">   </span><span class="s">"APP_NAME=\"MyApp\""</span><span class="w">       </span><span class="c1"># Define with string value (#define APP_NAME "MyApp")</span>
+</span></code></pre></div>
+</details>
+<hr />
+<h2 id="adding-command-hooks">Adding Command Hooks</h2>
+<p>runcpp2 provides four types of command hooks that run at different stages of the build, all of which 
+can be configured per platform/profile:</p>
+<p>Description: Setup commands are run once before the project is first built. These commands are run at the main file's location when no build directory exists.
+Description: PreBuild commands are run before each build. These commands are run in the build directory before compilation starts.
+Description: PostBuild commands are run after each successful build. These commands are run in the output directory where binaries are located.
+Description: The cleanup commands used for cleaning up for each platform and profile. This runs when <code>runcpp2 reset ...</code> is used. These commands are run at the main file's location when no build directory exists.</p>
+<ol>
+<li><strong>Setup</strong>: Run once before the script is first built</li>
+<li><strong>PreBuild</strong>: Run before each build</li>
+<li><strong>PostBuild</strong>: Run after each successful build</li>
+<li><strong>Cleanup</strong>: Run when <code>runcpp2 reset ...</code> is used</li>
+</ol>
+<div class="admonition warning">
+<p class="admonition-title">Warning</p>
+<p>All commands are passed directly to the shell. Be cautious when using variables or user-provided 
+input in your commands.</p>
+</div>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-7-1"><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a><span class="nt">Setup</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"echo</span><span class="nv"> </span><span class="s">Running</span><span class="nv"> </span><span class="s">Setup</span><span class="nv"> </span><span class="s">commands..."</span><span class="p p-Indicator">]</span>
+</span><span id="__span-7-2"><a id="__codelineno-7-2" name="__codelineno-7-2" href="#__codelineno-7-2"></a><span class="nt">PreBuild</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"echo</span><span class="nv"> </span><span class="s">Running</span><span class="nv"> </span><span class="s">PreBuild</span><span class="nv"> </span><span class="s">commands..."</span><span class="p p-Indicator">]</span>
+</span><span id="__span-7-3"><a id="__codelineno-7-3" name="__codelineno-7-3" href="#__codelineno-7-3"></a><span class="nt">PostBuild</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"echo</span><span class="nv"> </span><span class="s">Running</span><span class="nv"> </span><span class="s">PostBuild</span><span class="nv"> </span><span class="s">commands..."</span><span class="p p-Indicator">]</span>
+</span><span id="__span-7-4"><a id="__codelineno-7-4" name="__codelineno-7-4" href="#__codelineno-7-4"></a><span class="nt">Cleanup</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"echo</span><span class="nv"> </span><span class="s">Running</span><span class="nv"> </span><span class="s">Cleanup</span><span class="nv"> </span><span class="s">commands..."</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+</details>
+<hr />
+<h2 id="importing-fields">Importing Fields</h2>
+<p>Common values that are shared between multiple build info files can be reused by being imported to 
+the current build info.</p>
+<p>This can be done by specifying a path to the target yaml as a string or as an array of strings.</p>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-yaml highlight"><span class="filename">OtherDefines.yaml</span><pre><span></span><code><span id="__span-8-1"><a id="__codelineno-8-1" name="__codelineno-8-1" href="#__codelineno-8-1"></a><span class="nt">Defines</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"MyDefine1"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"MyDefine2"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="nv">...</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-9-1"><a id="__codelineno-9-1" name="__codelineno-9-1" href="#__codelineno-9-1"></a><span class="nn">...</span>
+</span><span id="__span-9-2"><a id="__codelineno-9-2" name="__codelineno-9-2" href="#__codelineno-9-2"></a><span class="nt">Import</span><span class="p">:</span><span class="w"> </span><span class="s">"./OtherDefines.yaml"</span>
+</span><span id="__span-9-3"><a id="__codelineno-9-3" name="__codelineno-9-3" href="#__codelineno-9-3"></a><span class="nn">...</span>
+</span></code></pre></div>
+</details>
+<hr />
+<h2 id="parameters-variables">Parameters &amp; Variables</h2>
+<p>Build info can be changed dynamically using parameters and variables. </p>
+<p>Parameters and Variables are parsed first before parsing the rest of the fields, and they act like 
+macros in C where it just performs text replacements (in the YAML nodes level) to the user supplied 
+or default values.</p>
+<p>The user input values or default values are first applied to parameters, with or without constraints 
+optionally. Then a variable can "aggregate" one or more parameters values into a single variable 
+which can be used for text replacement.</p>
+<p>To escape the '{' or '}' characters, simply repeat the same character again.</p>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-10-1"><a id="__codelineno-10-1" name="__codelineno-10-1" href="#__codelineno-10-1"></a><span class="nt">Parameters</span><span class="p">:</span>
+</span><span id="__span-10-2"><a id="__codelineno-10-2" name="__codelineno-10-2" href="#__codelineno-10-2"></a><span class="w">    </span><span class="nt">Param1</span><span class="p">:</span>
+</span><span id="__span-10-3"><a id="__codelineno-10-3" name="__codelineno-10-3" href="#__codelineno-10-3"></a><span class="w">        </span><span class="nt">Constraint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None</span>
+</span><span id="__span-10-4"><a id="__codelineno-10-4" name="__codelineno-10-4" href="#__codelineno-10-4"></a><span class="w">    </span><span class="nt">Param2</span><span class="p">:</span>
+</span><span id="__span-10-5"><a id="__codelineno-10-5" name="__codelineno-10-5" href="#__codelineno-10-5"></a><span class="w">        </span><span class="nt">Default</span><span class="p">:</span><span class="w"> </span><span class="s">"UserDefine1,UserDefine2"</span>
+</span><span id="__span-10-6"><a id="__codelineno-10-6" name="__codelineno-10-6" href="#__codelineno-10-6"></a><span class="w">        </span><span class="nt">Array</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">true</span>
+</span><span id="__span-10-7"><a id="__codelineno-10-7" name="__codelineno-10-7" href="#__codelineno-10-7"></a><span class="w">        </span><span class="nt">Constraint</span><span class="p">:</span><span class="w"> </span><span class="l l-Scalar l-Scalar-Plain">None</span>
+</span><span id="__span-10-8"><a id="__codelineno-10-8" name="__codelineno-10-8" href="#__codelineno-10-8"></a>
+</span><span id="__span-10-9"><a id="__codelineno-10-9" name="__codelineno-10-9" href="#__codelineno-10-9"></a><span class="nt">Variables</span><span class="p">:</span>
+</span><span id="__span-10-10"><a id="__codelineno-10-10" name="__codelineno-10-10" href="#__codelineno-10-10"></a><span class="w">    </span><span class="nt">VarName1</span><span class="p">:</span><span class="w"> </span><span class="s">"Some</span><span class="nv"> </span><span class="s">string</span><span class="nv"> </span><span class="s">{Param1}</span><span class="nv"> </span><span class="s">substitution"</span>
+</span><span id="__span-10-11"><a id="__codelineno-10-11" name="__codelineno-10-11" href="#__codelineno-10-11"></a>
+</span><span id="__span-10-12"><a id="__codelineno-10-12" name="__codelineno-10-12" href="#__codelineno-10-12"></a><span class="nt">Defines</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"ExampleDefine=\"{VarName1}\""</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"{Param2}"</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+</details>
+<p>The value of the parameter can be changed dynamically with the following syntax for different main 
+actions.</p>
+<p><code>--parameters &lt;name1=val1;name2=val2;...&gt;</code></p>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-shell highlight"><pre><span></span><code><span id="__span-11-1"><a id="__codelineno-11-1" name="__codelineno-11-1" href="#__codelineno-11-1"></a>runcpp2<span class="w"> </span>run<span class="w"> </span>--parameters<span class="w"> </span><span class="s1">'Param1=parameter;Param2=UserDefineA,UserDefineB'</span><span class="w"> </span>./main.cpp
+</span></code></pre></div>
+</details>
+<p>where the value of <code>ExampleDefine</code> would be <code>"Some string parameter substitution"</code>, also 
+<code>UserDefineA</code> and <code>UserDefineB</code> would be defined too in this instance.</p>
+<p>A constraint can be added to confine the possible input values. For example, if a parameter is only 
+valid for a certain inputs, it can be specified like so.</p>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-12-1"><a id="__codelineno-12-1" name="__codelineno-12-1" href="#__codelineno-12-1"></a><span class="nt">Parameters</span><span class="p">:</span>
+</span><span id="__span-12-2"><a id="__codelineno-12-2" name="__codelineno-12-2" href="#__codelineno-12-2"></a><span class="w">    </span><span class="nt">LogLevel</span><span class="p">:</span>
+</span><span id="__span-12-3"><a id="__codelineno-12-3" name="__codelineno-12-3" href="#__codelineno-12-3"></a><span class="w">        </span><span class="nt">Constraint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Debug"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Info"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Warning"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-12-4"><a id="__codelineno-12-4" name="__codelineno-12-4" href="#__codelineno-12-4"></a><span class="nt">Defines</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"LOG_LEVEL=\"{LogLevel}\""</span><span class="p p-Indicator">]</span>
+</span></code></pre></div>
+</details>
+<p>You can also transform the constrainted input to another value by separating them with <code>:</code>, with 
+format of <code>&lt;input value&gt;:&lt;transformed value&gt;</code></p>
+<details class="example" open="open">
+<summary>Example</summary>
+<div class="language-yaml highlight"><pre><span></span><code><span id="__span-13-1"><a id="__codelineno-13-1" name="__codelineno-13-1" href="#__codelineno-13-1"></a><span class="nt">Parameters</span><span class="p">:</span>
+</span><span id="__span-13-2"><a id="__codelineno-13-2" name="__codelineno-13-2" href="#__codelineno-13-2"></a><span class="w">    </span><span class="nt">LogLevelInt</span><span class="p">:</span>
+</span><span id="__span-13-3"><a id="__codelineno-13-3" name="__codelineno-13-3" href="#__codelineno-13-3"></a><span class="w">        </span><span class="nt">Constraint</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"Debug:5"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Info:4"</span><span class="p p-Indicator">,</span><span class="w"> </span><span class="s">"Warning:3"</span><span class="p p-Indicator">]</span>
+</span><span id="__span-13-4"><a id="__codelineno-13-4" name="__codelineno-13-4" href="#__codelineno-13-4"></a><span class="nt">Defines</span><span class="p">:</span><span class="w"> </span><span class="p p-Indicator">[</span><span class="s">"LOG_LEVEL={LogLevelInt}]</span>
+</span></code></pre></div>
+</details>
+<p>See <a href="../../build_settings/#parametersinfo" target="_blank">ParametersInfo</a> and 
+<a href="../../build_settings/#variablesinfo">VariablesInfo</a> for details on all possible child fields.</p>
+<h3 id="profile-specific-parameters">Profile Specific Parameters</h3>
+<p>All the default profiles come with the following parameters:</p>
+<ul>
+<li><code>Profile.CompileMode</code>: <code>Release</code> or <code>Debug</code> can be used. Defaults to <code>Debug</code>.</li>
+<li><code>Profile.OutputPreprocess</code> (Experimental): Outputs the preprocessed files instead of compiling &amp; 
+linking. <ul>
+<li>Can be <code>true</code> or <code>false</code>. Defaults to <code>false</code>. </li>
+<li>Should be used like so <code>runcpp2 build -l ...</code> where you can find the preprocessed files 
+under <code>.runcpp2</code> folder.</li>
+</ul>
+</li>
+</ul>
+<p>Additionally, some profiles come with the following parameters</p>
+<ul>
+<li><code>Profile.LinkMode</code>: <code>Release</code> or <code>Debug</code> can be used. Defaults to <code>Debug</code>.</li>
+</ul>
 
 
 

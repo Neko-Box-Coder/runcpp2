@@ -242,10 +242,29 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
-        <a href="../guides/basics/" class="md-tabs__link">
+        <a href="../guides/getting_started/" class="md-tabs__link">
           
   
   
@@ -420,6 +439,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -436,10 +482,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -457,8 +503,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -467,6 +513,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -503,42 +577,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../guides/building_project_sources/" class="md-nav__link">
+      <a href="../guides/intermediates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build Info Basics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../guides/external_dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Build Info Intermediates
+    Intermediates
   
 
     
@@ -566,7 +612,7 @@
   <span class="md-ellipsis">
     
   
-    Scriptable Pipeline
+    Scriptable Build
   
 
     
@@ -1288,7 +1334,7 @@ first before merging.</li>
 <li>Type: <code>string</code></li>
 <li>Optional: <code>false</code></li>
 <li>Default: None</li>
-<li>Description: Default flags to be substituted as <code>{Stage.CompileFlags}</code>/<code>{Stage.LinkFlags}</code>. This can be overridden by <code>OverrideCompileFlags</code>/<code>OverrideLinkFlags</code></li>
+<li>Description: Default flags to be substituted as <code>{Stage.CompileFlags}</code>/<code>{Stage.LinkFlags}</code>. This can be overridden by <code>CompileFlags</code>/<code>LinkFlags</code></li>
 </ul>
 </li>
 <li><code>Executable</code><ul>
@@ -1315,6 +1361,20 @@ first before merging.</li>
 <summary>Todo</summary>
 <p>Actually use this...</p>
 </details>
+</li>
+<li><code>Setup</code><ul>
+<li>Type: <code>string[]</code></li>
+<li>Optional: <code>true</code></li>
+<li>Default: None</li>
+<li>Description: The commands to run in <strong>shell</strong> BEFORE compiling. Compiler/Linker variables are also available here.</li>
+</ul>
+</li>
+<li><code>Cleanup</code><ul>
+<li>Type: <code>string[]</code></li>
+<li>Optional: <code>true</code></li>
+<li>Default: None</li>
+<li>Description: The commands to run in <strong>shell</strong> AFTER compiling. Compiler/Linker variables are also available here.</li>
+</ul>
 </li>
 </ul>
 </li>
@@ -1508,7 +1568,7 @@ first before merging.</li>
 </ul>
 <h5 id="compiletypes"><code>CompileTypes</code></h5>
 <details class="info">
-<summary>Info</summary>
+<summary>Compiler Variables</summary>
 <p>Here are a list of built-in variables for RunParts, Setup and Cleanup</p>
 <p><strong>Constants</strong></p>
 <ul>
@@ -1600,7 +1660,7 @@ first before merging.</li>
 </ul>
 <h5 id="linktypes"><code>LinkTypes</code></h5>
 <details class="info">
-<summary>Info</summary>
+<summary>Linker Variables</summary>
 <p>Here are a list of built-in variables for RunParts, Setup and Cleanup</p>
 <p><strong>Constants</strong></p>
 <ul>
@@ -1631,10 +1691,9 @@ first before merging.</li>
 <p><strong>Iterable variables, must be inside "Repeats" run type</strong></p>
 <ul>
 <li>
-<p><code>{Stage.Input.Name}</code>: Name of the files to be linked, regardless of the build type</p>
+<p><code>{Stage.Input.Name}</code>: Name of the files to be linked, regardless of the input type, <em>except for system libraries</em></p>
 <ul>
-<li><code>{Stage.Input.Dep.Name}</code>: Name of the dependencies files to be linked, regardless of the build type, sub array</li>
-<li><code>{Stage.Input.Source.Name}</code>: Name of the source files to be linked, regardless of the build type, sub array</li>
+<li><code>{Stage.Input.Dep.Name}</code>: Name of the dependencies files to be linked, regardless of the input type, sub array</li>
 <li><code>{Stage.Input.Object.Name}</code>: Name of the object files to be linked, sub array<ul>
 <li><code>{Stage.Input.Dep.Object.Name}</code>: Name of the dependencies object files to be linked, Sub array</li>
 <li><code>{Stage.Input.Source.Object.Name}</code>: Name of the source object files to be linked, Sub array</li>
@@ -1645,10 +1704,12 @@ first before merging.</li>
 </ul>
 </li>
 <li>
-<p><code>{Stage.Input.Extension}</code>: File Extensions of the files to be linked, regardless of the build type</p>
+<p><code>{Stage.Input.Dep.System.Name}</code>: Name of the system libraries to be linked</p>
+</li>
+<li>
+<p><code>{Stage.Input.Extension}</code>: File Extensions of the files to be linked, regardless of the input type</p>
 <ul>
-<li><code>{Stage.Input.Dep.Extension}</code>: File Extensions of the dependencies files to be linked, regardless of the build type</li>
-<li><code>{Stage.Input.Source.Extension}</code>: File Extensions of the source files to be linked, regardless of the build type</li>
+<li><code>{Stage.Input.Dep.Extension}</code>: File Extensions of the dependencies files to be linked, regardless of the input type</li>
 <li><code>{Stage.Input.Object.Extension}</code>: File Extensions of the object files to be linked, sub array<ul>
 <li><code>{Stage.Input.Dep.Object.Extension}</code>: File Extensions of the dependencies object files to be linked, sub array</li>
 <li><code>{Stage.Input.Source.Object.Extension}</code>: File Extensions of the source object files to be linked, sub array</li>
@@ -1659,10 +1720,9 @@ first before merging.</li>
 </ul>
 </li>
 <li>
-<p><code>{Stage.Input.Directory}</code>: Directories of the files to be linked, regardless of the build type</p>
+<p><code>{Stage.Input.Directory}</code>: Directories of the files to be linked, regardless of the input type</p>
 <ul>
-<li><code>{Stage.Input.Dep.Directory}</code>: Directories of the dependencies files to be linked, regardless of the build type</li>
-<li><code>{Stage.Input.Source.Directory}</code>: Directories of the source files to be linked, regardless of the build type</li>
+<li><code>{Stage.Input.Dep.Directory}</code>: Directories of the dependencies files to be linked, regardless of the input type</li>
 <li><code>{Stage.Input.Object.Directory}</code>: Directories of the object files to be linked, sub array<ul>
 <li><code>{Stage.Input.Dep.Object.Directory}</code>: Directories of the dependencies object files to be linked, sub array</li>
 <li><code>{Stage.Input.Source.Object.Directory}</code>: Directories of the source object files to be linked, sub array</li>
@@ -1673,10 +1733,9 @@ first before merging.</li>
 </ul>
 </li>
 <li>
-<p><code>{Stage.Input.Path}</code>: Full paths to the files to be linked, regardless of the build type</p>
+<p><code>{Stage.Input.Path}</code>: Full paths to the files to be linked, regardless of the input type</p>
 <ul>
-<li><code>{Stage.Input.Dep.Path}</code>: Full paths to the dependencies files to be linked, regardless of the build type</li>
-<li><code>{Stage.Input.Source.Path}</code>: Full paths to the source files to be linked, regardless of the build type</li>
+<li><code>{Stage.Input.Dep.Path}</code>: Full paths to the dependencies files to be linked, regardless of the input type</li>
 <li><code>{Stage.Input.Object.Path}</code>: Full paths to the object files to be linked, sub array<ul>
 <li><code>{Stage.Input.Dep.Object.Path}</code>: Full paths to the dependencies object files to be linked, sub array</li>
 <li><code>{Stage.Input.Source.Object.Path}</code>: Full paths to the source object files to be linked, sub array</li>

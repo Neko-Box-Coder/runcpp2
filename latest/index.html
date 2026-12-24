@@ -12,7 +12,7 @@
       
       
       
-        <link rel="next" href="guides/basics/">
+        <link rel="next" href="faq/">
       
       
         
@@ -242,10 +242,29 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
-        <a href="guides/basics/" class="md-tabs__link">
+        <a href="guides/getting_started/" class="md-tabs__link">
           
   
   
@@ -486,17 +505,6 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#interactive-tutorial" class="md-nav__link">
-    <span class="md-ellipsis">
-      
-        Interactive Tutorial
-      
-    </span>
-  </a>
-  
-</li>
-        
-          <li class="md-nav__item">
   <a href="#user-guide" class="md-nav__link">
     <span class="md-ellipsis">
       
@@ -518,6 +526,17 @@
   
 </li>
         
+          <li class="md-nav__item">
+  <a href="#interactive-tutorial" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Interactive Tutorial
+      
+    </span>
+  </a>
+  
+</li>
+        
       </ul>
     </nav>
   
@@ -527,6 +546,33 @@
   
 </nav>
       
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
     </li>
   
 
@@ -553,10 +599,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -574,8 +620,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -584,6 +630,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="guides/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -620,42 +694,14 @@
   
   
     <li class="md-nav__item">
-      <a href="guides/building_project_sources/" class="md-nav__link">
+      <a href="guides/intermediates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build Info Basics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="guides/external_dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Build Info Intermediates
+    Intermediates
   
 
     
@@ -683,7 +729,7 @@
   <span class="md-ellipsis">
     
   
-    Scriptable Pipeline
+    Scriptable Build
   
 
     
@@ -834,16 +880,19 @@
 
 <h1 id="home">Home</h1>
 <p><img alt="" src="Runcpp2Logo.png" /></p>
-<p>runcpp2 is a simple declarable, scriptable, flexible cross-platform build system for c or c++</p>
+<p>runcpp2 is a simple, easy-to-read, scriptable, cross-platform build system for C or C++ which itself 
+is bootstrappable to any platform.</p>
 <ul>
 <li>🚀 <strong>Simple</strong>: <code class="language-shell highlight">runcpp2<span class="w"> </span>run<span class="w"> </span>main.cpp</code>, this is all you need to get started</li>
-<li>📝 <strong>Declarable</strong>: <em>Quick, Concise, Minimal</em> YAML format</li>
-<li>🔧 <strong>Scriptable</strong>: <em>Customize, Run And Debug</em> your build pipeline with c++, or just use it as a script. 
-                     No longer need to juggle between CMake, Python, Bash, Batch, Lua, etc...</li>
-<li>🪜 <strong>Flexible</strong>: <em>YAML</em> for small project, <em>c++</em> for finer control</li>
+<li>📝 <strong>Easy-to-read</strong>: YAML can be used for describing trivial builds</li>
+<li>🔧 <strong>Scriptable</strong>: Use C++ to build C++. No longer need to juggle between CMake, Python, Bash, 
+                     Batch, Lua, etc...</li>
+<li>🪜 <strong>Flexible</strong>: Similar to Make, the whole eco-system evolves around running different commands 
+                   compiling. Different toolchains can be added by just adding a new profile with 
+                   different commands.</li>
 </ul>
 <h2 id="prerequisites">🛠️ Prerequisites</h2>
-<p>Any c or c++ compiler. The default user config supports most of the major compilers, such as gcc, 
+<p>Any C or C++ compiler. The default user config supports most of the major compilers, such as gcc, 
 clang and msvc. However, it is easy to add and support to other compilers.</p>
 <h2 id="installation">📥️ Installation</h2>
 <p>You can either build from source or use the binary release</p>
@@ -854,15 +903,16 @@ clang and msvc. However, it is easy to add and support to other compilers.</p>
 <p>Build From Source:
 See docs (WIP)</p>
 <p>Finally, you just need to add runcpp2 binary location to the <code>PATH</code> environment variable and 
-you can run c++ files anywhere you want.</p>
+you can run C++ files anywhere you want.</p>
 <h2 id="getting-started">⚡️ Getting Started</h2>
-<h3 id="interactive-tutorial">Interactive Tutorial</h3>
-<p>You can get started by running the tutorial with <code>runcpp2 tutorial</code> and follow the instructions</p>
 <h3 id="user-guide">User Guide</h3>
 <p>You can also follow the documentation guide on 
 <a href="https://neko-box-coder.github.io/runcpp2/latest/guides/basics/">https://neko-box-coder.github.io/runcpp2/latest/guides/basics/</a></p>
 <h3 id="examples">Examples</h3>
 <p>You can find all the examples you can run out of the box in <a href="https://github.com/Neko-Box-Coder/runcpp2/tree/master/Examples">https://github.com/Neko-Box-Coder/runcpp2/tree/master/Examples</a></p>
+<h3 id="interactive-tutorial">Interactive Tutorial</h3>
+<p>You can get started by running the tutorial with <code>runcpp2 tutorial</code> and follow the instructions. </p>
+<p><em>Please note this is not updated regularly.</em></p>
 
 
 

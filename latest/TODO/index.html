@@ -240,10 +240,29 @@
   
   
   
+    <li class="md-tabs__item">
+      <a href="../faq/" class="md-tabs__link">
+        
+  
+  
+    
+  
+  FAQ
+
+      </a>
+    </li>
+  
+
+      
+        
+  
+  
+  
+  
     
     
       <li class="md-tabs__item">
-        <a href="../guides/basics/" class="md-tabs__link">
+        <a href="../guides/getting_started/" class="md-tabs__link">
           
   
   
@@ -418,6 +437,33 @@
   
   
   
+    <li class="md-nav__item">
+      <a href="../faq/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    FAQ
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
     
     
     
@@ -434,10 +480,10 @@
         
           
         
-        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_2" >
+        <input class="md-nav__toggle md-toggle md-toggle--indeterminate" type="checkbox" id="__nav_3" >
         
           
-          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
             
   
   
@@ -455,8 +501,8 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -465,6 +511,34 @@
 
           </label>
           <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../guides/getting_started/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Getting Started
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
             
               
                 
@@ -501,42 +575,14 @@
   
   
     <li class="md-nav__item">
-      <a href="../guides/building_project_sources/" class="md-nav__link">
+      <a href="../guides/intermediates/" class="md-nav__link">
         
   
   
   <span class="md-ellipsis">
     
   
-    Build Info Basics
-  
-
-    
-  </span>
-  
-  
-
-      </a>
-    </li>
-  
-
-              
-            
-              
-                
-  
-  
-  
-  
-    <li class="md-nav__item">
-      <a href="../guides/external_dependencies/" class="md-nav__link">
-        
-  
-  
-  <span class="md-ellipsis">
-    
-  
-    Build Info Intermediates
+    Intermediates
   
 
     
@@ -564,7 +610,7 @@
   <span class="md-ellipsis">
     
   
-    Scriptable Pipeline
+    Scriptable Build
   
 
     
@@ -795,10 +841,10 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#v040" class="md-nav__link">
+  <a href="#050" class="md-nav__link">
     <span class="md-ellipsis">
       
-        v0.4.0
+        0.5.0
       
     </span>
   </a>
@@ -864,6 +910,7 @@
 <h2 id="done">Done</h2>
 <h3 id="nightly">Nightly</h3>
 <ul>
+<li>Add more default profiles</li>
 <li>Add version for default user config and prompt for update</li>
 <li>Rename "OtherFilesToBeCompiled" to "SourceFiles"</li>
 <li>Migrate to libyaml</li>
@@ -877,6 +924,8 @@
 <li>Parameters for profiles</li>
 <li>CompileProperties for dependencies</li>
 <li>Ditch cmake</li>
+<li>External Source (curl download) for dependency</li>
+<li>Add system source type for dependencies</li>
 </ul>
 <h3 id="v031">v0.3.1</h3>
 <ul>
@@ -908,18 +957,18 @@
 <li>Add interactive tutorials and redo documentations</li>
 </ul>
 <h2 id="planned">Planned</h2>
-<h3 id="v040">v0.4.0</h3>
+<h3 id="050">0.5.0</h3>
 <ul>
+<li>Detect changes from import (<code>ResolveImport.hpp:9</code>)</li>
 <li>Add support to object output type</li>
-<li>Allow runcpp2 to be library for scriptable pipeline</li>
-<li>Add more default profiles (gcc, clang, emscripten?)</li>
 <li>Move to variant-lite instead of mpark-variant</li>
+<li>Add the ability to patch external dependency files</li>
+<li>Parsing ExpectedOutputFiles (<code>HasOutputCache()</code>)</li>
 </ul>
 <h2 id="high-priority">High Priority</h2>
 <ul>
 <li>Use execv* directly when doing <code>runcpp2 run</code> to allow debugging instead of forking, not sure about windows</li>
-<li>Allow running multiple instances of runcpp2</li>
-<li>External Source (curl download) for dependency</li>
+<li>Lock file for allowing multiple runcpp2 being ran</li>
 <li>Expose/rename "InternalExecutableShared" and change BuildType to be platform map<ul>
 <li>This ties to the warning in <code>CompilingLinking.cpp:619</code></li>
 </ul>
@@ -986,7 +1035,6 @@ print_target_properties(matplot)
 <li>Add tests and examples (On Windows as well)</li>
 <li>Make SearchLibraryNames and SearchDirectories optional (?)</li>
 <li>Add cache limit</li>
-<li>Add system source type for dependencies</li>
 <li>Output compile_command.json</li>
 <li>Allow Languages to override FileExtensions in compiler profile (?)</li>
 <li>Custom Platform</li>
