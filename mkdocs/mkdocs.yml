@@ -36,6 +36,7 @@ theme:
 nav:
 -   index.md
 # -   guides.md
+-   faq.md
 -   Guides:
     -   guides/getting_started.md
     -   guides/basics.md
