@@ -2,8 +2,7 @@
 
 ![](./Runcpp2Logo.png)
 
-runcpp2 is a simple, easy-to-read, scriptable, cross-platform build system for C or C++ which itself 
-is bootstrappable to any platform.
+runcpp2 is a build system that can directly run your C/C++ files
 
 - 🚀 **Simple**: `#!shell runcpp2 run main.cpp`, this is all you need to get started
 - 📝 **Easy-to-read**: YAML can be used for describing trivial builds
