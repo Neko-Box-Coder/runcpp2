@@ -63,6 +63,8 @@
     extern "C" const size_t ClangPlusPlus_size;
     extern "C" const uint8_t Vs2022_v17Plus[];
     extern "C" const size_t Vs2022_v17Plus_size;
+    extern "C" const uint8_t Vs2026_v18Plus[];
+    extern "C" const size_t Vs2026_v18Plus_size;
 #endif
 
 namespace 

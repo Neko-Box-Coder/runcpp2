@@ -718,7 +718,7 @@ IncludePaths: ["./"]
 SourceFiles: ["./Hello.cpp"]
 IncludePaths: ["./"]
 
-OverrideCompileFlags:
+CompileFlags:
     DefaultPlatform:
         "g++": 
             Append: "-E"

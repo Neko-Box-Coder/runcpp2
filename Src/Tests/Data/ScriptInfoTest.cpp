@@ -36,7 +36,7 @@ DS::Result<void> TestMain()
                     Constraint: "Int"
             Variables:
                 VarName1: "Some string {Param1} substitution"
-            OverrideCompileFlags:
+            CompileFlags:
                 Windows:
                     MSVC:
                         Remove: /W4
@@ -44,7 +44,7 @@ DS::Result<void> TestMain()
                 Unix:
                     GCC:
                         Append: -g
-            OverrideLinkFlags:
+            LinkFlags:
                 Windows:
                     MSVC:
                         Remove: /SUBSYSTEM:CONSOLE
@@ -180,13 +180,13 @@ DS::Result<void> TestMain()
         DS_ASSERT_EQ(scriptInfo.Variables.count("VarName1"), 1);
         DS_ASSERT_EQ(scriptInfo.Variables["VarName1"], "Some string {Param1} substitution");
         
-        //Verify OverrideCompileFlags
+        //Verify CompileFlags
         const runcpp2::Data::FlagsOverrideInfo& msvcCompileFlags = 
             scriptInfo.OverrideCompileFlags.Data.at("Windows").at("MSVC");
         DS_ASSERT_EQ(msvcCompileFlags.Remove, "/W4");
         DS_ASSERT_EQ(msvcCompileFlags.Append, "/W3");
         
-        //Verify OverrideLinkFlags
+        //Verify LinkFlags
         const runcpp2::Data::FlagsOverrideInfo& msvcLinkFlags = 
             scriptInfo.OverrideLinkFlags.Data.at("Windows").at("MSVC");
         DS_ASSERT_EQ(msvcLinkFlags.Remove, "/SUBSYSTEM:CONSOLE");
@@ -322,10 +322,10 @@ DS::Result<void> TestMain()
         //NOTE: This is just a test YAML for validating parsing, don't use it for actual config
         const char* yamlStr = R"(
             Language: C++
-            OverrideCompileFlags:
+            CompileFlags:
                 Remove: /W4
                 Append: /W3
-            OverrideLinkFlags:
+            LinkFlags:
                 Remove: /SUBSYSTEM:CONSOLE
                 Append: /SUBSYSTEM:WINDOWS
             OtherFilesToBeCompiled:
@@ -366,7 +366,7 @@ DS::Result<void> TestMain()
         //Verify basic fields
         DS_ASSERT_EQ(scriptInfo.Language, "C++");
         
-        //Verify OverrideCompileFlags with default platform and profile
+        //Verify CompileFlags with default platform and profile
         const runcpp2::Data::FlagsOverrideInfo& defaultCompileFlags = scriptInfo.OverrideCompileFlags
                                                                                 .Data
                                                                                 .at("DefaultPlatform")

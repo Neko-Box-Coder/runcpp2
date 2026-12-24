@@ -17,8 +17,9 @@ Dependencies:
     Setup: ["mkdir build", "cd build && cmake .. && cmake --build . -j 16"]
 
 # Or use system installed SDL on Unix...
-# OverrideLinkFlags:
-#     Unix:
-#         "g++":
-#             Remove: ""
-#             Append: "-lSDL2"
+# -   Name: SDL2
+#     Platforms: ["Unix"]
+#     Source:
+#         System:
+#             Name: "SDL2"
+#     LibraryType: System

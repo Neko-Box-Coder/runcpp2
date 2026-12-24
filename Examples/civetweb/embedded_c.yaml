@@ -1,7 +1,5 @@
 SourceFiles: ["./embedded_c.c"]
 
-Defines: ["NO_SSL=1"]
-
 Dependencies:
 -   Name: civetweb
     Platforms: [DefaultPlatform]
@@ -11,6 +9,8 @@ Dependencies:
             Branch: v1.16
     LibraryType: Static
     IncludePaths: ["include"]
+    CompileProperties:
+        Defines: ["NO_SSL=1"]
     LinkProperties:
         SearchLibraryNames: ["civetweb"]
         SearchDirectories: ["./output/src", "./output/src/Debug"]

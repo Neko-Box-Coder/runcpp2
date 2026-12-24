@@ -1,6 +1,6 @@
 SourceFiles: ["./example1.c"]
 
-OverrideCompileFlags:
+CompileFlags:
     Unix:
         DefaultProfile:
             Remove: "-Og"

@@ -36,10 +36,11 @@ theme:
 nav:
 -   index.md
 # -   guides.md
+-   faq.md
 -   Guides:
+    -   guides/getting_started.md
     -   guides/basics.md
-    -   guides/building_project_sources.md
-    -   guides/external_dependencies.md
+    -   guides/intermediates.md
     -   guides/scriptable_pipeline.md
 -   program_manual.md
 -   build_settings.md

@@ -2,7 +2,7 @@
 
 # https://learn.microsoft.com/en-us/cpp/overview/compiler-versions?view=msvc-170
 Name: "vs2022_v17+"
-NameAliases: ["msvc1930+", "msvc"]
+NameAliases: ["msvc1930+"]
 FileExtensions: [.cpp, .cc, .cxx, .c]
 Languages: ["c", "c++"]
 Import: "./CommonFileTypes.yaml"
@@ -32,20 +32,35 @@ Variables:
     Profile.Intern_LinkFlags: "/NOLOGO kernel32.lib user32.lib gdi32.lib winspool.lib shell32.lib \
         ole32.lib oleaut32.lib uuid.lib comdlg32.lib advapi32.lib /manifest:embed /SUBSYSTEM:CONSOLE \
         /MANIFESTUAC:\"level='asInvoker'\"{Profile.LinkMode}"
+
 Setup: 
-    Windows:
+    Windows: # Credit: https://blog.pcitron.fr/2022/01/04/dont-use-vcvarsall-vsdevcmd/
     -   >-
+        echo @echo off > .\prerun.bat &&
+        echo set "VSCMD_ARG_HOST_ARCH=x64" >> .\prerun.bat &&
+        echo set "VSCMD_ARG_TGT_ARCH=x64" >> .\prerun.bat &&
+        echo set "VSCMD_ARG_APP_PLAT=Desktop" >> .\prerun.bat &&
+        echo set "VSCMD_DEBUG=0" >> .\prerun.bat &&
         for /f "usebackq tokens=*" %i in (`CALL "C:\Program Files (x86)\Microsoft Visual Studio\Installer\vswhere.exe" 
-        -version "[17.0,18.0)" -products * -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) do ( 
-        echo "%i\VC\Auxiliary\Build\vcvarsall.bat" x64 > .\prerun.bat
-        )
+        -version "[17.0,18.0)" 
+        -products * 
+        -requires Microsoft.VisualStudio.Component.VC.Tools.x86.x64 -property installationPath`) 
+        do ( set "VSINSTALLDIR=%i\" ) && 
+        CALL echo set "VSINSTALLDIR=%VSINSTALLDIR%" >> .\prerun.bat && 
+        CALL echo CALL "%VSINSTALLDIR%\Common7\Tools\vsdevcmd\ext\vcvars.bat" >> .\prerun.bat && 
+        CALL echo CALL "%VSINSTALLDIR%\Common7\Tools\vsdevcmd\core\winsdk.bat" >> .\prerun.bat && 
+        CALL echo if not defined INCLUDE set "INCLUDE=%__VSCMD_VCVARS_INCLUDE%%__VSCMD_WINSDK_INCLUDE%%__VSCMD_NETFX_INCLUDE%%INCLUDE%" >> .\prerun.bat
+
 Cleanup: 
     Windows: [ "del .\\prerun.bat" ]
+
 Compiler:
-    PreRun: 
+    PreRun:
         Windows: ".\\prerun.bat"
+    
     CheckExistence: 
         Windows: "where.exe CL.exe"
+    
     CompileTypes:
         Executable:
             Windows:
@@ -85,10 +100,12 @@ Compiler:
                 RunParts: *vs2022_v17+_CompileRunParts
                 ExpectedOutputFiles: *vs2022_v17+_CompileExpectedOutputFiles
 Linker:
-    PreRun: 
+    PreRun:
         Windows: ".\\prerun.bat"
+    
     CheckExistence:
         Windows: "where.exe link.exe"
+    
     LinkTypes:
         Executable:
             Windows:

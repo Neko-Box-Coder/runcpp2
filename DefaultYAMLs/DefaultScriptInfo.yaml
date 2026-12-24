@@ -24,11 +24,11 @@
 # Variables:
 #     VarName1: "Some string {Param1} substitution"
 
-# OverrideCompileFlags:
+# CompileFlags:
 #     Remove: ""
 #     Append: ""
 
-# OverrideLinkFlags:
+# LinkFlags:
 #     Remove: ""
 #     Append: ""
 

@@ -131,9 +131,11 @@ namespace Data
                 
                 //Expecting either platform profile map or remove append map
                 NodeRequirement("OverrideCompileFlags", YAML::NodeType::Map, false, true),
+                NodeRequirement("CompileFlags", YAML::NodeType::Map, false, true),
                 
                 //Expecting either platform profile map or remove append map
                 NodeRequirement("OverrideLinkFlags", YAML::NodeType::Map, false, true),
+                NodeRequirement("LinkFlags", YAML::NodeType::Map, false, true),
                 
                 //OtherFilesToBeCompiled can be platform profile map or sequence of paths, handle later
                 //IncludePaths can be platform profile map or sequence of paths, handle later
@@ -206,11 +208,15 @@ namespace Data
             
             YAML::ConstNodePtr overrideCompileFlagsNode = 
                 clonedNode->GetMapValueNode("OverrideCompileFlags");
+            if(!overrideCompileFlagsNode)
+                overrideCompileFlagsNode = clonedNode->GetMapValueNode("CompileFlags");
             if(overrideCompileFlagsNode)
                 DS_ASSERT_TRUE(OverrideCompileFlags.ParseYAML_Node(overrideCompileFlagsNode));
             
             YAML::ConstNodePtr overrideLinkFlagsNode = 
                 clonedNode->GetMapValueNode("OverrideLinkFlags");
+            if(!overrideLinkFlagsNode)
+                overrideLinkFlagsNode = clonedNode->GetMapValueNode("LinkFlags");
             if(overrideLinkFlagsNode)
                 DS_ASSERT_TRUE(OverrideLinkFlags.ParseYAML_Node(overrideLinkFlagsNode));
             
@@ -320,13 +326,13 @@ namespace Data
             
             if(!OverrideCompileFlags.Data.empty())
             {
-                out += indentation + "OverrideCompileFlags:\n";
+                out += indentation + "CompileFlags:\n";
                 out += OverrideCompileFlags.ToString(indentation + "    ");
             }
             
             if(!OverrideLinkFlags.Data.empty())
             {
-                out += indentation + "OverrideLinkFlags:\n";
+                out += indentation + "LinkFlags:\n";
                 out += OverrideLinkFlags.ToString(indentation + "    ");
             }
             
