@@ -34,7 +34,7 @@ main file.
 Suppose you have a C++ file called `main.cpp`, you can run it immediately by doing 
 
 ```shell
-runcpp2 run ./main.cpp <Arguments to you main.cpp>
+runcpp2 run ./main.cpp <Arguments to your main.cpp>
 ```
 
 ??? tip
@@ -58,6 +58,8 @@ For full reference on all the available build info options, see
 A build info template can also be generated with the following command
 ```shell
 runcpp2 template ./main.cpp   # Embeds the build settings template as comment
+```
+```shell
 runcpp2 template ./main.yaml  # Creates the build settings template as dedicated yaml file
 ```
 
@@ -67,7 +69,7 @@ runcpp2 template ./main.yaml  # Creates the build settings template as dedicated
 
 If you want a live error feedback, you can use "watch" mode.
 
-```shell title="shell"
+```shell
 runcpp2 watch ./main.cpp
 ```
 
@@ -75,7 +77,7 @@ runcpp2 watch ./main.cpp
 
 ## Platforms And Profiles
 
-A platform represents a single host operating systems (not the target platform).
+A platform represents a single host operating system (not the target platform).
 
 A profile represents a single configuration of compiler/linker toolchain.
 
@@ -97,7 +99,8 @@ Below are the built-in profiles:
 
 - **g++**: GNU C++ compiler (with alias "mingw")
 - **gcc**: GNU C compiler
-- **vs2022_v17+**: Visual Studio 2022 compiler (with aliases "msvc1930+", "msvc")
+- **vs2022_v17+**: Visual Studio 2022 compiler (with aliases "msvc1930+")
+- **vs2026_v18+**: Visual Studio 2026 compiler (with aliases "msvc1950+", "msvc")
 - **clang++**: Clang C++ compiler
 - **clang**; Clang C compiler
 
@@ -169,3 +172,9 @@ You can also specify values that apply to all platforms or profiles with the fol
     ```
     When using g++, only `A` is defined (Not both `A` and `B`).
     When using any other profile, only `B` is defined.
+
+## Examples
+
+You can find all the examples in the runcpp2 repository 
+([https://github.com/Neko-Box-Coder/runcpp2/tree/master/Examples](https://github.com/Neko-Box-Coder/runcpp2/tree/master/Examples))
+

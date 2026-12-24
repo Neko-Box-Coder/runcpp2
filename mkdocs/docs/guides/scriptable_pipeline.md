@@ -17,11 +17,9 @@ SourceFiles: [...]
 ```
 
 ```cpp title="Build.cpp"
-std::string RunAndGetOutput(const std::string& command)
-{
-    //Code for running a command and returning output...
-}
+#include <string>
 
+std::string RunAndGetOutput(const std::string& command) { ... }
 void RunCommand(const std::string& command) { ... }
 
 int main(int, char**)
@@ -31,7 +29,7 @@ int main(int, char**)
         gitTag.erase(gitTag.end() - 1);
     
     RunCommand( std::string("runcpp2 build --output-dir ./Build --parameters \"GIT_TAG=") +
-                gitTag + "\"");
+                gitTag + "\" ./main.cpp");
     return 0;
 }
 ```
